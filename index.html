@@ -432,15 +432,65 @@ h2 {
 </section>
 
 
-<!-- COURSE PAGE -->
 
-<section class="page-section hidden" id="coursePage">
-    <h2>Smiling Buddha Course</h2>
-    <p>Course purchase details will be added here later.</p>
+<!-- SUBJECT SELECTION PAGE -->
+
+<section class="page-section hidden" id="subjectPage">
+    <h2 id="subjectPageTitle">Choose Subject</h2>
+    <p id="subjectPageDescription">Select a subject to continue.</p>
+
+    <div class="options">
+
+        <div class="option-card">
+            <h3>Mathematics</h3>
+            <button class="main-btn" onclick="openSubject('mathematics')">
+                Open
+            </button>
+        </div>
+
+        <div class="option-card">
+            <h3>Reasoning</h3>
+            <button class="main-btn" onclick="openSubject('reasoning')">
+                Open
+            </button>
+        </div>
+
+        <div class="option-card">
+            <h3>English</h3>
+            <button class="main-btn" onclick="openSubject('english')">
+                Open
+            </button>
+        </div>
+
+        <div class="option-card">
+            <h3>General Awareness</h3>
+            <button class="main-btn" onclick="openSubject('general-awareness')">
+                Open
+            </button>
+        </div>
+
+    </div>
+
     <button class="back-btn" onclick="backToDashboard()">
         Back to Dashboard
     </button>
 </section>
+
+<!-- INDIVIDUAL SUBJECT PAGE -->
+
+<section class="page-section hidden" id="subjectContentPage">
+    <h2 id="subjectContentTitle">Subject</h2>
+    <p id="subjectContentDescription">
+        Subject lessons will be added here later.
+    </p>
+
+    <button class="back-btn" onclick="backToSubjects()">
+        Back to Subjects
+    </button>
+</section>
+</body>
+</html>
+
 
 
 <!-- FIREBASE SDK -->
