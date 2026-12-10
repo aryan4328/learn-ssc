@@ -37,8 +37,6 @@ button {
     display: none !important;
 }
 
-/* LOGIN PAGE */
-
 .auth-page {
     min-height: 100vh;
     display: flex;
@@ -150,6 +148,11 @@ h2 {
     background: #245449;
 }
 
+.main-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
 .switch-text {
     text-align: center;
     margin-top: 20px;
@@ -161,6 +164,11 @@ h2 {
     font-size: 13px;
     margin-top: 14px;
     color: var(--green);
+    line-height: 1.5;
+}
+
+.message.error {
+    color: #b42318;
 }
 
 /* DASHBOARD */
@@ -317,7 +325,9 @@ h2 {
                 </button>
             </div>
 
-            <button class="main-btn" type="submit">Login</button>
+            <button class="main-btn" id="loginButton" type="submit">
+                Login
+            </button>
 
             <p class="switch-text">
                 Don't have an account?
@@ -354,7 +364,7 @@ h2 {
                     placeholder="Confirm your password">
             </div>
 
-            <button class="main-btn" type="submit">
+            <button class="main-btn" id="registerButton" type="submit">
                 Create Account
             </button>
 
@@ -387,7 +397,6 @@ h2 {
 
     <div class="options">
 
-        <!-- FIRST OPTION -->
         <div class="option-card">
             <h3>Smiling Buddha Course</h3>
             <div class="price">₹49</div>
@@ -396,7 +405,6 @@ h2 {
             </button>
         </div>
 
-        <!-- SECOND OPTION -->
         <div class="option-card">
             <h3>Demo</h3>
             <button class="main-btn" onclick="openDemo()">
@@ -404,7 +412,6 @@ h2 {
             </button>
         </div>
 
-        <!-- THIRD OPTION -->
         <div class="option-card notice-card">
             <h3>Notice</h3>
             <div id="noticeContent"></div>
@@ -436,80 +443,238 @@ h2 {
 </section>
 
 
+<!-- FIREBASE SDK -->
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
 <script>
+
+// YOUR FIREBASE CONFIGURATION
+
+const firebaseConfig = {
+    apiKey: "AIzaSyAyKtFLs57rHNuB3wwpGeG6k2iEX_bdfRM",
+    authDomain: "ssc-learn-8668f.firebaseapp.com",
+    projectId: "ssc-learn-8668f",
+    storageBucket: "ssc-learn-8668f.firebasestorage.app",
+    messagingSenderId: "544438624841",
+    appId: "1:544438624841:web:036a4cb9c8525ef2269598",
+    measurementId: "G-1G0MVP5076"
+};
+
+// INITIALIZE FIREBASE
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+
 const authPage = document.getElementById("authPage");
 const dashboard = document.getElementById("dashboard");
 const demoPage = document.getElementById("demoPage");
 const coursePage = document.getElementById("coursePage");
 
+const authMessage = document.getElementById("authMessage");
+
+function showMessage(message, isError = false) {
+    authMessage.textContent = message;
+    authMessage.classList.toggle("error", isError);
+}
+
+function setLoading(buttonId, loading, text) {
+    const button = document.getElementById(buttonId);
+    button.disabled = loading;
+    button.textContent = loading ? "Please wait..." : text;
+}
+
+// SWITCH LOGIN AND REGISTER
+
 function showForm(type) {
     const loginForm = document.getElementById("loginForm");
     const registerForm = document.getElementById("registerForm");
-    const loginTab = document.getElementById("loginTab");
-    const registerTab = document.getElementById("registerTab");
 
-    document.getElementById("authMessage").textContent = "";
+    authMessage.textContent = "";
+    authMessage.classList.remove("error");
 
     if (type === "login") {
         loginForm.classList.remove("hidden");
         registerForm.classList.add("hidden");
-        loginTab.classList.add("active");
-        registerTab.classList.remove("active");
+
+        document.getElementById("loginTab").classList.add("active");
+        document.getElementById("registerTab").classList.remove("active");
     } else {
         registerForm.classList.remove("hidden");
         loginForm.classList.add("hidden");
-        registerTab.classList.add("active");
-        loginTab.classList.remove("active");
+
+        document.getElementById("registerTab").classList.add("active");
+        document.getElementById("loginTab").classList.remove("active");
     }
 }
 
-document.getElementById("registerForm").addEventListener("submit",
-function(event) {
+// FIREBASE ERROR MESSAGES
+
+function getErrorMessage(error) {
+    switch (error.code) {
+        case "auth/email-already-in-use":
+            return "This email is already registered. Please login.";
+
+        case "auth/invalid-email":
+            return "Please enter a valid email address.";
+
+        case "auth/weak-password":
+            return "Password must be at least 6 characters.";
+
+        case "auth/user-not-found":
+        case "auth/invalid-credential":
+        case "auth/wrong-password":
+            return "Incorrect email or password.";
+
+        case "auth/too-many-requests":
+            return "Too many attempts. Please try again later.";
+
+        case "auth/network-request-failed":
+            return "Network error. Check your internet connection.";
+
+        case "auth/unauthorized-domain":
+            return "This website domain is not authorized in Firebase.";
+
+        default:
+            return error.message || "Something went wrong. Please try again.";
+    }
+}
+
+// STUDENT REGISTRATION
+
+document.getElementById("registerForm").addEventListener(
+"submit", async function(event) {
+
     event.preventDefault();
 
     const name = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
     const password = document.getElementById("registerPassword").value;
     const confirm = document.getElementById("confirmPassword").value;
 
-    if (password !== confirm) {
-        document.getElementById("authMessage").textContent =
-            "Passwords do not match.";
+    if (name.length < 2) {
+        showMessage("Please enter your full name.", true);
         return;
     }
 
-    document.getElementById("authMessage").textContent =
-        "Registration design is ready. Account creation will be connected later.";
+    if (password !== confirm) {
+        showMessage("Passwords do not match.", true);
+        return;
+    }
 
-    document.getElementById("registerForm").reset();
+    setLoading("registerButton", true, "Create Account");
+    showMessage("");
+
+    try {
+        const result = await auth.createUserWithEmailAndPassword(
+            email,
+            password
+        );
+
+        await result.user.updateProfile({
+            displayName: name
+        });
+
+        showMessage("Account created successfully!");
+
+        document.getElementById("registerForm").reset();
+
+        // Firebase automatically signs in the newly registered student.
+
+    } catch (error) {
+        showMessage(getErrorMessage(error), true);
+    } finally {
+        setLoading("registerButton", false, "Create Account");
+    }
 });
 
-document.getElementById("loginForm").addEventListener("submit",
-function(event) {
+// STUDENT LOGIN
+
+document.getElementById("loginForm").addEventListener(
+"submit", async function(event) {
+
     event.preventDefault();
 
-    const email = document.getElementById("loginEmail").value;
-    const name = email.split("@")[0];
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
 
-    document.getElementById("studentName").textContent = name;
+    setLoading("loginButton", true, "Login");
+    showMessage("");
 
-    authPage.classList.add("hidden");
-    dashboard.classList.remove("hidden");
-    document.getElementById("loginForm").reset();
+    try {
+        await auth.signInWithEmailAndPassword(email, password);
+
+        // Firebase authentication listener opens dashboard.
+
+        document.getElementById("loginForm").reset();
+
+    } catch (error) {
+        showMessage(getErrorMessage(error), true);
+    } finally {
+        setLoading("loginButton", false, "Login");
+    }
 });
 
-function forgotPassword() {
-    alert("Password reset will be available after backend integration.");
+// FORGOT PASSWORD
+
+async function forgotPassword() {
+    const email = document.getElementById("loginEmail").value.trim();
+
+    if (!email) {
+        showMessage("Enter your email address first.", true);
+        return;
+    }
+
+    try {
+        await auth.sendPasswordResetEmail(email);
+        showMessage("Password reset email sent. Check your inbox.");
+    } catch (error) {
+        showMessage(getErrorMessage(error), true);
+    }
 }
+
+// AUTHENTICATION STATE
+
+auth.onAuthStateChanged(function(user) {
+
+    if (user) {
+        const name = user.displayName ||
+                     user.email.split("@")[0];
+
+        document.getElementById("studentName").textContent = name;
+
+        authPage.classList.add("hidden");
+        dashboard.classList.remove("hidden");
+
+        demoPage.classList.add("hidden");
+        coursePage.classList.add("hidden");
+
+    } else {
+        dashboard.classList.add("hidden");
+        demoPage.classList.add("hidden");
+        coursePage.classList.add("hidden");
+
+        authPage.classList.remove("hidden");
+    }
+});
+
+// COURSE PAGE
 
 function buyCourse() {
     coursePage.classList.remove("hidden");
     dashboard.classList.add("hidden");
 }
 
+// DEMO PAGE
+
 function openDemo() {
     demoPage.classList.remove("hidden");
     dashboard.classList.add("hidden");
 }
+
+// BACK TO DASHBOARD
 
 function backToDashboard() {
     demoPage.classList.add("hidden");
@@ -517,12 +682,14 @@ function backToDashboard() {
     dashboard.classList.remove("hidden");
 }
 
-function logout() {
-    dashboard.classList.add("hidden");
-    demoPage.classList.add("hidden");
-    coursePage.classList.add("hidden");
-    authPage.classList.remove("hidden");
-    showForm("login");
+// LOGOUT
+
+async function logout() {
+    try {
+        await auth.signOut();
+    } catch (error) {
+        alert(getErrorMessage(error));
+    }
 }
 
 </script>
