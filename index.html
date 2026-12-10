@@ -266,6 +266,16 @@ h2 {
     margin-bottom: 15px;
 }
 
+.page-section > p {
+    line-height: 1.6;
+}
+
+.subject-options {
+    width: 100%;
+    max-width: 100%;
+    margin: 22px auto 10px;
+}
+
 .back-btn {
     background: var(--green);
     color: white;
@@ -421,65 +431,67 @@ h2 {
 </section>
 
 
-<!-- DEMO PAGE -->
-
-<section class="page-section hidden" id="demoPage">
-    <h2>Demo</h2>
-    <p>Demo content will be added here later.</p>
-    <button class="back-btn" onclick="backToDashboard()">
-        Back to Dashboard
-    </button>
-</section>
-
-
-
 <!-- SUBJECT SELECTION PAGE -->
 
 <section class="page-section hidden" id="subjectPage">
-    <h2 id="subjectPageTitle">Choose Subject</h2>
-    <p id="subjectPageDescription">Select a subject to continue.</p>
 
-    <div class="options">
+    <h2 id="subjectPageTitle">Choose Subject</h2>
+
+    <p id="subjectPageDescription">
+        Select a subject to continue.
+    </p>
+
+    <div class="options subject-options">
 
         <div class="option-card">
             <h3>Mathematics</h3>
-            <button class="main-btn" onclick="openSubject('mathematics')">
+            <button class="main-btn"
+                onclick="openSubject('mathematics')">
                 Open
             </button>
         </div>
 
         <div class="option-card">
             <h3>Reasoning</h3>
-            <button class="main-btn" onclick="openSubject('reasoning')">
+            <button class="main-btn"
+                onclick="openSubject('reasoning')">
                 Open
             </button>
         </div>
 
         <div class="option-card">
             <h3>English</h3>
-            <button class="main-btn" onclick="openSubject('english')">
+            <button class="main-btn"
+                onclick="openSubject('english')">
                 Open
             </button>
         </div>
 
         <div class="option-card">
             <h3>General Awareness</h3>
-            <button class="main-btn" onclick="openSubject('general-awareness')">
+            <button class="main-btn"
+                onclick="openSubject('general-awareness')">
                 Open
             </button>
         </div>
 
     </div>
 
+    <p class="message error hidden" id="courseAccessMessage"></p>
+
     <button class="back-btn" onclick="backToDashboard()">
         Back to Dashboard
     </button>
+
 </section>
+
 
 <!-- INDIVIDUAL SUBJECT PAGE -->
 
 <section class="page-section hidden" id="subjectContentPage">
+
     <h2 id="subjectContentTitle">Subject</h2>
+
     <p id="subjectContentDescription">
         Subject lessons will be added here later.
     </p>
@@ -487,10 +499,8 @@ h2 {
     <button class="back-btn" onclick="backToSubjects()">
         Back to Subjects
     </button>
-</section>
-</body>
-</html>
 
+</section>
 
 
 <!-- FIREBASE SDK -->
@@ -501,7 +511,7 @@ h2 {
 
 <script>
 
-// YOUR FIREBASE CONFIGURATION
+// FIREBASE CONFIGURATION
 
 const firebaseConfig = {
     apiKey: "AIzaSyAyKtFLs57rHNuB3wwpGeG6k2iEX_bdfRM",
@@ -520,17 +530,24 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 
+// PAGE ELEMENTS
+
 const authPage = document.getElementById("authPage");
 const dashboard = document.getElementById("dashboard");
-const demoPage = document.getElementById("demoPage");
-const coursePage = document.getElementById("coursePage");
-
+const subjectPage = document.getElementById("subjectPage");
+const subjectContentPage = document.getElementById("subjectContentPage");
 const authMessage = document.getElementById("authMessage");
+
+let currentMode = "demo";
+
+// SHOW AUTH MESSAGE
 
 function showMessage(message, isError = false) {
     authMessage.textContent = message;
     authMessage.classList.toggle("error", isError);
 }
+
+// BUTTON LOADING
 
 function setLoading(buttonId, loading, text) {
     const button = document.getElementById(buttonId);
@@ -538,9 +555,10 @@ function setLoading(buttonId, loading, text) {
     button.textContent = loading ? "Please wait..." : text;
 }
 
-// SWITCH LOGIN AND REGISTER
+// LOGIN / REGISTER TABS
 
 function showForm(type) {
+
     const loginForm = document.getElementById("loginForm");
     const registerForm = document.getElementById("registerForm");
 
@@ -548,12 +566,15 @@ function showForm(type) {
     authMessage.classList.remove("error");
 
     if (type === "login") {
+
         loginForm.classList.remove("hidden");
         registerForm.classList.add("hidden");
 
         document.getElementById("loginTab").classList.add("active");
         document.getElementById("registerTab").classList.remove("active");
+
     } else {
+
         registerForm.classList.remove("hidden");
         loginForm.classList.add("hidden");
 
@@ -565,7 +586,9 @@ function showForm(type) {
 // FIREBASE ERROR MESSAGES
 
 function getErrorMessage(error) {
+
     switch (error.code) {
+
         case "auth/email-already-in-use":
             return "This email is already registered. Please login.";
 
@@ -620,6 +643,7 @@ document.getElementById("registerForm").addEventListener(
     showMessage("");
 
     try {
+
         const result = await auth.createUserWithEmailAndPassword(
             email,
             password
@@ -631,31 +655,28 @@ document.getElementById("registerForm").addEventListener(
 
         // SAVE STUDENT DETAILS IN FIRESTORE
 
-        try {
-            await db.collection("students").doc(result.user.uid).set({
-                name: name,
-                email: email,
-                createdAt: firebase.firestore.FieldValue.serverTimestamp()
-            });
+        await db.collection("students").doc(result.user.uid).set({
 
-            showMessage("Account created successfully!");
+            name: name,
+            email: email,
 
-            document.getElementById("registerForm").reset();
+            createdAt:
+                firebase.firestore.FieldValue.serverTimestamp()
 
-        } catch (firestoreError) {
-            console.error("Firestore error:", firestoreError);
+        });
 
-            showMessage(
-                "Account created, but student details could not be saved. Please contact admin.",
-                true
-            );
-        }
+        showMessage("Account created successfully!");
 
-        // Firebase automatically signs in the newly registered student.
+        document.getElementById("registerForm").reset();
 
     } catch (error) {
+
+        console.error("Registration error:", error);
+
         showMessage(getErrorMessage(error), true);
+
     } finally {
+
         setLoading("registerButton", false, "Create Account");
     }
 });
@@ -674,15 +695,17 @@ document.getElementById("loginForm").addEventListener(
     showMessage("");
 
     try {
-        await auth.signInWithEmailAndPassword(email, password);
 
-        // Firebase authentication listener opens dashboard.
+        await auth.signInWithEmailAndPassword(email, password);
 
         document.getElementById("loginForm").reset();
 
     } catch (error) {
+
         showMessage(getErrorMessage(error), true);
+
     } finally {
+
         setLoading("loginButton", false, "Login");
     }
 });
@@ -690,6 +713,7 @@ document.getElementById("loginForm").addEventListener(
 // FORGOT PASSWORD
 
 async function forgotPassword() {
+
     const email = document.getElementById("loginEmail").value.trim();
 
     if (!email) {
@@ -698,9 +722,13 @@ async function forgotPassword() {
     }
 
     try {
+
         await auth.sendPasswordResetEmail(email);
+
         showMessage("Password reset email sent. Check your inbox.");
+
     } catch (error) {
+
         showMessage(getErrorMessage(error), true);
     }
 }
@@ -710,6 +738,7 @@ async function forgotPassword() {
 auth.onAuthStateChanged(function(user) {
 
     if (user) {
+
         const name = user.displayName ||
                      user.email.split("@")[0];
 
@@ -718,46 +747,185 @@ auth.onAuthStateChanged(function(user) {
         authPage.classList.add("hidden");
         dashboard.classList.remove("hidden");
 
-        demoPage.classList.add("hidden");
-        coursePage.classList.add("hidden");
+        subjectPage.classList.add("hidden");
+        subjectContentPage.classList.add("hidden");
 
     } else {
+
         dashboard.classList.add("hidden");
-        demoPage.classList.add("hidden");
-        coursePage.classList.add("hidden");
+        subjectPage.classList.add("hidden");
+        subjectContentPage.classList.add("hidden");
 
         authPage.classList.remove("hidden");
     }
 });
 
-// COURSE PAGE
+// OPEN ACTUAL COURSE SUBJECTS
 
 function buyCourse() {
-    coursePage.classList.remove("hidden");
-    dashboard.classList.add("hidden");
+    openSubjectSelection("course");
 }
 
-// DEMO PAGE
+// OPEN DEMO SUBJECTS
 
 function openDemo() {
-    demoPage.classList.remove("hidden");
+    openSubjectSelection("demo");
+}
+
+// COMMON SUBJECT SELECTION PAGE
+
+function openSubjectSelection(mode) {
+
+    currentMode = mode;
+
+    const title = document.getElementById("subjectPageTitle");
+    const description = document.getElementById("subjectPageDescription");
+    const accessMessage = document.getElementById("courseAccessMessage");
+
+    accessMessage.textContent = "";
+    accessMessage.classList.add("hidden");
+
+    if (mode === "demo") {
+
+        title.textContent = "Demo Subjects";
+
+        description.textContent =
+            "Choose a subject to explore the demo.";
+
+    } else {
+
+        title.textContent = "Smiling Buddha Course";
+
+        description.textContent =
+            "Choose a subject from your course.";
+    }
+
     dashboard.classList.add("hidden");
+    subjectContentPage.classList.add("hidden");
+    subjectPage.classList.remove("hidden");
+}
+
+// OPEN INDIVIDUAL SUBJECT
+
+async function openSubject(subject) {
+
+    const titles = {
+
+        mathematics: "Mathematics",
+        reasoning: "Reasoning",
+        english: "English",
+        "general-awareness": "General Awareness"
+
+    };
+
+    if (!titles[subject]) return;
+
+    // DEMO ACCESS
+
+    if (currentMode === "demo") {
+
+        showSubjectContent(titles[subject]);
+
+        return;
+    }
+
+    // ACTUAL COURSE ACCESS CHECK
+
+    const user = auth.currentUser;
+
+    if (!user) {
+
+        alert("Please login first.");
+
+        return;
+    }
+
+    const accessMessage =
+        document.getElementById("courseAccessMessage");
+
+    accessMessage.textContent = "";
+    accessMessage.classList.add("hidden");
+
+    try {
+
+        const studentDoc = await db.collection("students")
+            .doc(user.uid)
+            .get();
+
+        if (!studentDoc.exists ||
+            studentDoc.data().courseApproved !== true) {
+
+            accessMessage.textContent =
+                "Your course access is pending admin approval.";
+
+            accessMessage.classList.remove("hidden");
+
+            return;
+        }
+
+        showSubjectContent(titles[subject]);
+
+    } catch (error) {
+
+        console.error("Course access error:", error);
+
+        accessMessage.textContent =
+            "Unable to check course access. Please try again.";
+
+        accessMessage.classList.remove("hidden");
+    }
+}
+
+// SHOW SUBJECT CONTENT
+
+function showSubjectContent(title) {
+
+    document.getElementById("subjectContentTitle").textContent =
+        title;
+
+    if (currentMode === "demo") {
+
+        document.getElementById("subjectContentDescription").textContent =
+            "Demo lessons for " + title + " will be added here later.";
+
+    } else {
+
+        document.getElementById("subjectContentDescription").textContent =
+            "Course lessons for " + title + " will be added here later.";
+    }
+
+    subjectPage.classList.add("hidden");
+    subjectContentPage.classList.remove("hidden");
+}
+
+// BACK TO SUBJECTS
+
+function backToSubjects() {
+
+    subjectContentPage.classList.add("hidden");
+    subjectPage.classList.remove("hidden");
 }
 
 // BACK TO DASHBOARD
 
 function backToDashboard() {
-    demoPage.classList.add("hidden");
-    coursePage.classList.add("hidden");
+
+    subjectPage.classList.add("hidden");
+    subjectContentPage.classList.add("hidden");
+
     dashboard.classList.remove("hidden");
 }
 
 // LOGOUT
 
 async function logout() {
+
     try {
+
         await auth.signOut();
+
     } catch (error) {
+
         alert(getErrorMessage(error));
     }
 }
