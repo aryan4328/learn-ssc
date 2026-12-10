@@ -50,6 +50,8 @@ h2{color:var(--green);margin:0 0 20px;font-size:23px}
 .progress-info{margin-top:15px;color:#777;font-size:13px;text-align:center}
 .score-card{background:var(--ivory);border:1px solid #e9e3d6;padding:18px;border-radius:10px;text-align:center;margin-top:20px}
 .score-card h3{color:var(--green);margin-bottom:10px}.score-card p{margin:7px 0}
+.payment-qr{display:block;width:220px;max-width:100%;height:auto;margin:18px auto;border:1px solid #e9e3d6;border-radius:10px;padding:8px;background:#fff}
+.payment-instructions{text-align:center;line-height:1.6}.payment-status{padding:12px;border-radius:8px;background:#f5f1e7;color:var(--green);margin:14px 0;text-align:center;line-height:1.5}
 @media(min-width:700px){.options,.content-list{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
@@ -75,10 +77,12 @@ h2{color:var(--green);margin:0 0 20px;font-size:23px}
 <section class="dashboard hidden" id="dashboard"><header class="header"><h1>SSC LEARN</h1><button class="logout-btn" onclick="logout()">Logout</button></header>
 <div class="welcome"><h2>Welcome, <span id="studentName">Student</span></h2><p>Choose an option to continue</p></div>
 <div class="options">
-<div class="option-card"><h3>Smiling Buddha Course</h3><div class="price">₹49</div><button class="main-btn" onclick="buyCourse()">Buy Now</button></div>
+<div class="option-card"><h3>Smiling Buddha Course</h3><div class="price">₹49</div><button class="main-btn" id="courseActionButton" onclick="handleCourseButton()">Loading...</button><p class="message" id="courseCardStatus"></p></div>
 <div class="option-card"><h3>Demo</h3><button class="main-btn" onclick="openDemo()">Open Demo</button></div>
 <div class="option-card notice-card"><h3>Notice</h3><div id="noticeContent"></div></div>
 </div></section>
+
+<section class="page-section hidden" id="paymentPage"><h2>Smiling Buddha Course Payment</h2><p class="payment-instructions">Scan this QR code using any UPI app and pay <strong>₹49</strong>.<br>After payment, enter the UTR / transaction reference number below.</p><img class="payment-qr" src="payment-qr%20.png" alt="UPI Payment QR Code"><div class="field"><label for="utrInput">UTR / Transaction Reference Number</label><input type="text" id="utrInput" maxlength="30" placeholder="Enter UTR number" autocomplete="off"></div><button class="main-btn" id="submitPaymentButton" onclick="submitPayment()">Submit Payment</button><p class="message" id="paymentMessage"></p><button class="back-btn" onclick="backToDashboard()">Back to Dashboard</button></section>
 
 <section class="page-section hidden" id="subjectPage"><h2 id="subjectPageTitle">Choose Subject</h2><p id="subjectPageDescription">Select a subject to continue.</p>
 <div class="options subject-options">
@@ -110,10 +114,11 @@ const firebaseConfig={
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.firestore();
 const authPage=document.getElementById("authPage"),dashboard=document.getElementById("dashboard");
-const subjectPage=document.getElementById("subjectPage"),subjectContentPage=document.getElementById("subjectContentPage");
+const subjectPage=document.getElementById("subjectPage"),subjectContentPage=document.getElementById("subjectContentPage"),paymentPage=document.getElementById("paymentPage");
 const courseContentPage=document.getElementById("courseContentPage"),authMessage=document.getElementById("authMessage");
 let currentMode="demo",currentCourseSubject="",currentCourseSubjectName="",currentChapterId="",currentChapterName="",currentCourseView="chapters";
 let currentQuestions=[],currentQuestionIndex=0,correctCount=0,incorrectCount=0,answeredQuestions={};
+let courseApprovalState=false,pendingPayment=false;
 const subjectTitles={mathematics:"Mathematics",reasoning:"Reasoning",english:"English","general-awareness":"General Awareness"};
 
 function showMessage(message,isError=false){authMessage.textContent=message;authMessage.classList.toggle("error",isError)}
@@ -166,12 +171,54 @@ auth.onAuthStateChanged(user=>{
  if(user){
   studentName.textContent=user.displayName||(user.email?user.email.split("@")[0]:"Student");
   authPage.classList.add("hidden");dashboard.classList.remove("hidden");
-  subjectPage.classList.add("hidden");subjectContentPage.classList.add("hidden");courseContentPage.classList.add("hidden");
+  subjectPage.classList.add("hidden");subjectContentPage.classList.add("hidden");courseContentPage.classList.add("hidden");paymentPage.classList.add("hidden");
+  refreshCourseCard();
  }else{
-  dashboard.classList.add("hidden");subjectPage.classList.add("hidden");subjectContentPage.classList.add("hidden");courseContentPage.classList.add("hidden");authPage.classList.remove("hidden");
+  dashboard.classList.add("hidden");subjectPage.classList.add("hidden");subjectContentPage.classList.add("hidden");courseContentPage.classList.add("hidden");paymentPage.classList.add("hidden");authPage.classList.remove("hidden");
+  courseApprovalState=false;pendingPayment=false;
  }
 });
-function buyCourse(){openSubjectSelection("course")}
+async function refreshCourseCard(){
+ const button=document.getElementById("courseActionButton"),status=document.getElementById("courseCardStatus");
+ if(!auth.currentUser){button.textContent="Buy Now";return}
+ button.disabled=true;button.textContent="Checking...";status.textContent="";
+ try{
+  const uid=auth.currentUser.uid;
+  const student=await db.collection("students").doc(uid).get();
+  courseApprovalState=student.exists&&student.data().courseApproved===true;
+  pendingPayment=false;
+  if(!courseApprovalState){
+   const payments=await db.collection("payments").where("userId","==",uid).get();
+   payments.forEach(doc=>{if(doc.data().status==="pending")pendingPayment=true});
+  }
+  if(courseApprovalState){button.textContent="OPEN";button.disabled=false;status.textContent="Your course is approved."}
+  else if(pendingPayment){button.textContent="PENDING APPROVAL";button.disabled=true;status.textContent="Your payment request is waiting for verification."}
+  else{button.textContent="BUY NOW";button.disabled=false;status.textContent=""}
+ }catch(error){console.error(error);button.textContent="Try Again";button.disabled=false;status.textContent="Unable to check course status."}
+}
+function handleCourseButton(){if(courseApprovalState){openSubjectSelection("course")}else if(!pendingPayment){showPaymentPage()}}
+function buyCourse(){handleCourseButton()}
+function showPaymentPage(){
+ if(!auth.currentUser){alert("Please login first.");return}
+ dashboard.classList.add("hidden");subjectPage.classList.add("hidden");subjectContentPage.classList.add("hidden");courseContentPage.classList.add("hidden");
+ paymentPage.classList.remove("hidden");document.getElementById("paymentMessage").textContent="";document.getElementById("utrInput").value="";
+}
+async function submitPayment(){
+ const user=auth.currentUser,input=document.getElementById("utrInput"),message=document.getElementById("paymentMessage"),button=document.getElementById("submitPaymentButton");
+ if(!user){message.textContent="Please login first.";return}
+ const utr=input.value.trim();
+ if(!/^[A-Za-z0-9-]{8,30}$/.test(utr)){message.textContent="Enter a valid UTR/reference number (8–30 letters or numbers; hyphens allowed).";message.classList.add("error");return}
+ button.disabled=true;button.textContent="Submitting...";message.classList.remove("error");message.textContent="";
+ try{
+  const existing=await db.collection("payments").where("userId","==",user.uid).get();
+  let alreadyPending=false;existing.forEach(doc=>{if(doc.data().status==="pending")alreadyPending=true});
+  if(alreadyPending){message.textContent="A payment request is already pending approval.";pendingPayment=true;await refreshCourseCard();return}
+  await db.collection("payments").doc(utr).set({userId:user.uid,utr:utr,amount:49,status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  message.textContent="Payment request submitted. Your access will be enabled after admin verifies the payment.";
+  input.value="";pendingPayment=true;await refreshCourseCard();
+ }catch(error){console.error(error);message.textContent=error.code==="permission-denied"?"This UTR may already be used, or the request was not allowed. Check the number and try again.":"Could not submit your request. Please try again.";message.classList.add("error")}
+ finally{button.disabled=false;button.textContent="Submit Payment"}
+}
 function openDemo(){openSubjectSelection("demo")}
 function openSubjectSelection(mode){
  currentMode=mode;courseAccessMessage.textContent="";courseAccessMessage.classList.add("hidden");
@@ -292,7 +339,7 @@ function showSubjectContent(title){
  subjectPage.classList.add("hidden");subjectContentPage.classList.remove("hidden");
 }
 function backToSubjects(){subjectContentPage.classList.add("hidden");subjectPage.classList.remove("hidden")}
-function backToDashboard(){subjectPage.classList.add("hidden");subjectContentPage.classList.add("hidden");courseContentPage.classList.add("hidden");dashboard.classList.remove("hidden")}
+function backToDashboard(){subjectPage.classList.add("hidden");subjectContentPage.classList.add("hidden");courseContentPage.classList.add("hidden");paymentPage.classList.add("hidden");dashboard.classList.remove("hidden");refreshCourseCard()}
 async function logout(){try{await auth.signOut()}catch(error){alert(getErrorMessage(error))}}
 </script>
 </body>
