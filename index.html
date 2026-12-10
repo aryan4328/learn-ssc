@@ -447,6 +447,7 @@ h2 {
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
 
@@ -467,6 +468,7 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 
 const auth = firebase.auth();
+const db = firebase.firestore();
 
 const authPage = document.getElementById("authPage");
 const dashboard = document.getElementById("dashboard");
@@ -577,9 +579,27 @@ document.getElementById("registerForm").addEventListener(
             displayName: name
         });
 
-        showMessage("Account created successfully!");
+        // SAVE STUDENT DETAILS IN FIRESTORE
 
-        document.getElementById("registerForm").reset();
+        try {
+            await db.collection("students").doc(result.user.uid).set({
+                name: name,
+                email: email,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
+            showMessage("Account created successfully!");
+
+            document.getElementById("registerForm").reset();
+
+        } catch (firestoreError) {
+            console.error("Firestore error:", firestoreError);
+
+            showMessage(
+                "Account created, but student details could not be saved. Please contact admin.",
+                true
+            );
+        }
 
         // Firebase automatically signs in the newly registered student.
 
