@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,290 +7,69 @@
 
 <style>
 :root {
-    --ivory: #F7F3E9;
-    --green: #183D35;
-    --gold: #C5A45D;
-    --charcoal: #292D2B;
-    --white: #FFFFFF;
+    --ivory:#F7F3E9;
+    --green:#183D35;
+    --gold:#C5A45D;
+    --charcoal:#292D2B;
+    --white:#FFFFFF;
 }
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:var(--ivory);color:var(--charcoal);min-height:100vh}
+button{cursor:pointer;border:none}
+.hidden{display:none!important}
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background: var(--ivory);
-    color: var(--charcoal);
-    min-height: 100vh;
-}
-
-button {
-    cursor: pointer;
-    border: none;
-}
-
-.hidden {
-    display: none !important;
-}
-
-.auth-page {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
-
-.auth-card {
-    background: var(--white);
-    width: 100%;
-    max-width: 410px;
-    padding: 35px 28px;
-    border-radius: 16px;
-    box-shadow: 0 8px 30px rgba(24,61,53,0.08);
-}
-
-.brand {
-    text-align: center;
-    color: var(--green);
-    font-size: 29px;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-.tagline {
-    text-align: center;
-    color: #777;
-    font-size: 13px;
-    margin-top: 8px;
-    margin-bottom: 28px;
-}
-
-.tabs {
-    display: flex;
-    border-bottom: 1px solid #e5e1d8;
-    margin-bottom: 25px;
-}
-
-.tab {
-    flex: 1;
-    background: transparent;
-    padding: 12px;
-    color: #777;
-    font-size: 15px;
-}
-
-.tab.active {
-    color: var(--green);
-    font-weight: bold;
-    border-bottom: 3px solid var(--gold);
-}
-
-h2 {
-    color: var(--green);
-    margin-bottom: 20px;
-    font-size: 23px;
-}
-
-.field {
-    margin-bottom: 16px;
-}
-
-.field label {
-    display: block;
-    margin-bottom: 7px;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.field input {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #dedbd2;
-    border-radius: 8px;
-    outline: none;
-    font-size: 15px;
-    background: #fff;
-}
-
-.field input:focus {
-    border-color: var(--green);
-}
-
-.forgot {
-    text-align: right;
-    margin: -5px 0 18px;
-}
-
-.forgot button,
-.switch-text button {
-    background: none;
-    color: var(--green);
-    font-weight: bold;
-    font-size: 13px;
-}
-
-.main-btn {
-    width: 100%;
-    background: var(--green);
-    color: white;
-    padding: 14px;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: bold;
-}
-
-.main-btn:hover {
-    background: #245449;
-}
-
-.main-btn:disabled {
-    opacity: 0.65;
-    cursor: wait;
-}
-
-.switch-text {
-    text-align: center;
-    margin-top: 20px;
-    font-size: 14px;
-}
-
-.message {
-    text-align: center;
-    font-size: 13px;
-    margin-top: 14px;
-    color: var(--green);
-    line-height: 1.5;
-}
-
-.message.error {
-    color: #b42318;
-}
+.auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.auth-card{background:white;width:100%;max-width:410px;padding:35px 28px;border-radius:16px;box-shadow:0 8px 30px rgba(24,61,53,.08)}
+.brand{text-align:center;color:var(--green);font-size:29px;font-weight:bold;letter-spacing:1px}
+.tagline{text-align:center;color:#777;font-size:13px;margin:8px 0 28px}
+.tabs{display:flex;border-bottom:1px solid #e5e1d8;margin-bottom:25px}
+.tab{flex:1;background:transparent;padding:12px;color:#777;font-size:15px}
+.tab.active{color:var(--green);font-weight:bold;border-bottom:3px solid var(--gold)}
+h2{color:var(--green);margin-bottom:20px;font-size:23px}
+.field{margin-bottom:16px}
+.field label{display:block;margin-bottom:7px;font-size:14px;font-weight:bold}
+.field input{width:100%;padding:13px;border:1px solid #dedbd2;border-radius:8px;outline:none;font-size:15px;background:white}
+.field input:focus{border-color:var(--green)}
+.forgot{text-align:right;margin:-5px 0 18px}
+.forgot button,.switch-text button{background:none;color:var(--green);font-weight:bold;font-size:13px}
+.main-btn{width:100%;background:var(--green);color:white;padding:14px;border-radius:8px;font-size:16px;font-weight:bold}
+.main-btn:hover{background:#245449}
+.main-btn:disabled{opacity:.65;cursor:wait}
+.switch-text{text-align:center;margin-top:20px;font-size:14px}
+.message{text-align:center;font-size:13px;margin-top:14px;color:var(--green);line-height:1.5}
+.message.error{color:#b42318}
 
 /* DASHBOARD */
+.dashboard{min-height:100vh}
+.header{background:var(--green);color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.header h1{font-size:23px;letter-spacing:1px}
+.logout-btn{background:transparent;border:1px solid var(--gold);color:white;padding:9px 16px;border-radius:7px}
+.welcome{text-align:center;padding:40px 15px 25px}
+.welcome h2{font-size:27px;margin-bottom:8px}
+.welcome p{color:#777;font-size:14px}
+.options{width:90%;max-width:850px;margin:10px auto 40px;display:grid;grid-template-columns:1fr;gap:18px}
+.option-card{background:white;border-radius:13px;padding:25px;border:1px solid #e9e3d6;box-shadow:0 5px 18px rgba(24,61,53,.05)}
+.option-card h3{color:var(--green);font-size:20px;margin-bottom:12px}
+.price{color:var(--gold);font-size:27px;font-weight:bold;margin-bottom:17px}
+.option-card .main-btn{max-width:180px}
+.notice-card{min-height:110px}
 
-.dashboard {
-    min-height: 100vh;
-}
+/* CONTENT PAGES */
+.page-section{width:90%;max-width:850px;margin:20px auto;background:white;padding:25px;border-radius:12px}
+.page-section h2{margin-bottom:15px}
+.page-section>p{line-height:1.6}
+.subject-options{width:100%;max-width:100%;margin:22px auto 10px}
+.back-btn{background:var(--green);color:white;padding:10px 18px;border-radius:7px;margin-top:20px}
+.content-list{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}
+.content-item{background:#fff;border:1px solid #e9e3d6;border-radius:10px;padding:16px}
+.content-item .main-btn{margin-top:0}
+.content-item p{color:#777;font-size:13px;margin-top:8px}
+.content-status{color:#777;text-align:center;padding:20px;font-size:14px}
+.topic-placeholder{background:var(--ivory);border:1px solid #e9e3d6;padding:20px;border-radius:10px;margin-top:20px;line-height:1.6}
 
-.header {
-    background: var(--green);
-    color: white;
-    padding: 20px 6%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-}
-
-.header h1 {
-    font-size: 23px;
-    letter-spacing: 1px;
-}
-
-.logout-btn {
-    background: transparent;
-    border: 1px solid var(--gold);
-    color: white;
-    padding: 9px 16px;
-    border-radius: 7px;
-}
-
-.welcome {
-    text-align: center;
-    padding: 40px 15px 25px;
-}
-
-.welcome h2 {
-    font-size: 27px;
-    margin-bottom: 8px;
-}
-
-.welcome p {
-    color: #777;
-    font-size: 14px;
-}
-
-.options {
-    width: 90%;
-    max-width: 850px;
-    margin: 10px auto 40px;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 18px;
-}
-
-.option-card {
-    background: white;
-    border-radius: 13px;
-    padding: 25px;
-    border: 1px solid #e9e3d6;
-    box-shadow: 0 5px 18px rgba(24,61,53,0.05);
-}
-
-.option-card h3 {
-    color: var(--green);
-    font-size: 20px;
-    margin-bottom: 12px;
-}
-
-.price {
-    color: var(--gold);
-    font-size: 27px;
-    font-weight: bold;
-    margin-bottom: 17px;
-}
-
-.option-card .main-btn {
-    max-width: 180px;
-}
-
-.notice-card {
-    min-height: 110px;
-}
-
-.page-section {
-    width: 90%;
-    max-width: 850px;
-    margin: 20px auto;
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-}
-
-.page-section h2 {
-    margin-bottom: 15px;
-}
-
-.page-section > p {
-    line-height: 1.6;
-}
-
-.subject-options {
-    width: 100%;
-    max-width: 100%;
-    margin: 22px auto 10px;
-}
-
-.back-btn {
-    background: var(--green);
-    color: white;
-    padding: 10px 18px;
-    border-radius: 7px;
-    margin-top: 20px;
-}
-
-@media (min-width: 700px) {
-    .options {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .notice-card {
-        grid-column: 1 / -1;
-    }
+@media(min-width:700px){
+    .options{grid-template-columns:repeat(2,1fr)}
+    .content-list{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
@@ -301,207 +79,146 @@ h2 {
 <!-- LOGIN AND REGISTER -->
 
 <section class="auth-page" id="authPage">
-    <div class="auth-card">
+<div class="auth-card">
 
-        <div class="brand">SSC LEARN</div>
-        <p class="tagline">Your learning journey starts here</p>
+<div class="brand">SSC LEARN</div>
+<p class="tagline">Your learning journey starts here</p>
 
-        <div class="tabs">
-            <button class="tab active" id="loginTab"
-                onclick="showForm('login')">Login</button>
+<div class="tabs">
+<button class="tab active" id="loginTab" onclick="showForm('login')">Login</button>
+<button class="tab" id="registerTab" onclick="showForm('register')">Register</button>
+</div>
 
-            <button class="tab" id="registerTab"
-                onclick="showForm('register')">Register</button>
-        </div>
+<form id="loginForm">
+<h2>Welcome Back</h2>
+<div class="field">
+<label>Email Address</label>
+<input type="email" id="loginEmail" required placeholder="Enter your email">
+</div>
+<div class="field">
+<label>Password</label>
+<input type="password" id="loginPassword" required placeholder="Enter your password">
+</div>
+<div class="forgot">
+<button type="button" onclick="forgotPassword()">Forgot Password?</button>
+</div>
+<button class="main-btn" id="loginButton" type="submit">Login</button>
+<p class="switch-text">Don't have an account?
+<button type="button" onclick="showForm('register')">Register</button>
+</p>
+</form>
 
-        <form id="loginForm">
-            <h2>Welcome Back</h2>
+<form id="registerForm" class="hidden">
+<h2>Create Account</h2>
+<div class="field">
+<label>Full Name</label>
+<input type="text" id="fullName" required placeholder="Enter your full name">
+</div>
+<div class="field">
+<label>Email Address</label>
+<input type="email" id="registerEmail" required placeholder="Enter your email">
+</div>
+<div class="field">
+<label>Password</label>
+<input type="password" id="registerPassword" required minlength="6" placeholder="Create a password">
+</div>
+<div class="field">
+<label>Confirm Password</label>
+<input type="password" id="confirmPassword" required placeholder="Confirm your password">
+</div>
+<button class="main-btn" id="registerButton" type="submit">Create Account</button>
+<p class="switch-text">Already have an account?
+<button type="button" onclick="showForm('login')">Login</button>
+</p>
+</form>
 
-            <div class="field">
-                <label>Email Address</label>
-                <input type="email" id="loginEmail" required
-                    placeholder="Enter your email">
-            </div>
-
-            <div class="field">
-                <label>Password</label>
-                <input type="password" id="loginPassword" required
-                    placeholder="Enter your password">
-            </div>
-
-            <div class="forgot">
-                <button type="button" onclick="forgotPassword()">
-                    Forgot Password?
-                </button>
-            </div>
-
-            <button class="main-btn" id="loginButton" type="submit">
-                Login
-            </button>
-
-            <p class="switch-text">
-                Don't have an account?
-                <button type="button" onclick="showForm('register')">
-                    Register
-                </button>
-            </p>
-        </form>
-
-        <form id="registerForm" class="hidden">
-            <h2>Create Account</h2>
-
-            <div class="field">
-                <label>Full Name</label>
-                <input type="text" id="fullName" required
-                    placeholder="Enter your full name">
-            </div>
-
-            <div class="field">
-                <label>Email Address</label>
-                <input type="email" id="registerEmail" required
-                    placeholder="Enter your email">
-            </div>
-
-            <div class="field">
-                <label>Password</label>
-                <input type="password" id="registerPassword" required
-                    minlength="6" placeholder="Create a password">
-            </div>
-
-            <div class="field">
-                <label>Confirm Password</label>
-                <input type="password" id="confirmPassword" required
-                    placeholder="Confirm your password">
-            </div>
-
-            <button class="main-btn" id="registerButton" type="submit">
-                Create Account
-            </button>
-
-            <p class="switch-text">
-                Already have an account?
-                <button type="button" onclick="showForm('login')">
-                    Login
-                </button>
-            </p>
-        </form>
-
-        <p class="message" id="authMessage"></p>
-    </div>
+<p class="message" id="authMessage"></p>
+</div>
 </section>
 
-
-<!-- STUDENT DASHBOARD -->
+<!-- DASHBOARD -->
 
 <section class="dashboard hidden" id="dashboard">
+<header class="header">
+<h1>SSC LEARN</h1>
+<button class="logout-btn" onclick="logout()">Logout</button>
+</header>
 
-    <header class="header">
-        <h1>SSC LEARN</h1>
-        <button class="logout-btn" onclick="logout()">Logout</button>
-    </header>
+<div class="welcome">
+<h2>Welcome, <span id="studentName">Student</span></h2>
+<p>Choose an option to continue</p>
+</div>
 
-    <div class="welcome">
-        <h2>Welcome, <span id="studentName">Student</span></h2>
-        <p>Choose an option to continue</p>
-    </div>
+<div class="options">
+<div class="option-card">
+<h3>Smiling Buddha Course</h3>
+<div class="price">₹49</div>
+<button class="main-btn" onclick="buyCourse()">Buy Now</button>
+</div>
 
-    <div class="options">
+<div class="option-card">
+<h3>Demo</h3>
+<button class="main-btn" onclick="openDemo()">Open Demo</button>
+</div>
 
-        <div class="option-card">
-            <h3>Smiling Buddha Course</h3>
-            <div class="price">₹49</div>
-            <button class="main-btn" onclick="buyCourse()">
-                Buy Now
-            </button>
-        </div>
-
-        <div class="option-card">
-            <h3>Demo</h3>
-            <button class="main-btn" onclick="openDemo()">
-                Open Demo
-            </button>
-        </div>
-
-        <div class="option-card notice-card">
-            <h3>Notice</h3>
-            <div id="noticeContent"></div>
-        </div>
-
-    </div>
+<div class="option-card notice-card">
+<h3>Notice</h3>
+<div id="noticeContent"></div>
+</div>
+</div>
 </section>
 
-
-<!-- SUBJECT SELECTION PAGE -->
+<!-- SUBJECT SELECTION -->
 
 <section class="page-section hidden" id="subjectPage">
+<h2 id="subjectPageTitle">Choose Subject</h2>
+<p id="subjectPageDescription">Select a subject to continue.</p>
 
-    <h2 id="subjectPageTitle">Choose Subject</h2>
+<div class="options subject-options">
+<div class="option-card">
+<h3>Mathematics</h3>
+<button class="main-btn" onclick="openSubject('mathematics')">Open</button>
+</div>
+<div class="option-card">
+<h3>Reasoning</h3>
+<button class="main-btn" onclick="openSubject('reasoning')">Open</button>
+</div>
+<div class="option-card">
+<h3>English</h3>
+<button class="main-btn" onclick="openSubject('english')">Open</button>
+</div>
+<div class="option-card">
+<h3>General Awareness</h3>
+<button class="main-btn" onclick="openSubject('general-awareness')">Open</button>
+</div>
+</div>
 
-    <p id="subjectPageDescription">
-        Select a subject to continue.
-    </p>
-
-    <div class="options subject-options">
-
-        <div class="option-card">
-            <h3>Mathematics</h3>
-            <button class="main-btn"
-                onclick="openSubject('mathematics')">
-                Open
-            </button>
-        </div>
-
-        <div class="option-card">
-            <h3>Reasoning</h3>
-            <button class="main-btn"
-                onclick="openSubject('reasoning')">
-                Open
-            </button>
-        </div>
-
-        <div class="option-card">
-            <h3>English</h3>
-            <button class="main-btn"
-                onclick="openSubject('english')">
-                Open
-            </button>
-        </div>
-
-        <div class="option-card">
-            <h3>General Awareness</h3>
-            <button class="main-btn"
-                onclick="openSubject('general-awareness')">
-                Open
-            </button>
-        </div>
-
-    </div>
-
-    <p class="message error hidden" id="courseAccessMessage"></p>
-
-    <button class="back-btn" onclick="backToDashboard()">
-        Back to Dashboard
-    </button>
-
+<p class="message error hidden" id="courseAccessMessage"></p>
+<button class="back-btn" onclick="backToDashboard()">Back to Dashboard</button>
 </section>
 
+<!-- COURSE CHAPTERS AND TOPICS -->
 
-<!-- INDIVIDUAL SUBJECT PAGE -->
+<section class="page-section hidden" id="courseContentPage">
+<h2 id="courseContentTitle">Mathematics</h2>
+<p id="courseContentDescription">Select a chapter.</p>
+
+<div id="courseContentList" class="content-list">
+<p class="content-status">Loading...</p>
+</div>
+
+<p id="courseContentMessage" class="message"></p>
+
+<button class="back-btn" id="courseBackButton" onclick="courseGoBack()">Back</button>
+</section>
+
+<!-- DEMO SUBJECT CONTENT -->
 
 <section class="page-section hidden" id="subjectContentPage">
-
-    <h2 id="subjectContentTitle">Subject</h2>
-
-    <p id="subjectContentDescription">
-        Subject lessons will be added here later.
-    </p>
-
-    <button class="back-btn" onclick="backToSubjects()">
-        Back to Subjects
-    </button>
-
+<h2 id="subjectContentTitle">Subject</h2>
+<p id="subjectContentDescription">Demo lessons will be added here later.</p>
+<button class="back-btn" onclick="backToSubjects()">Back to Subjects</button>
 </section>
-
 
 <!-- FIREBASE SDK -->
 
@@ -519,418 +236,477 @@ const firebaseConfig = {
     projectId: "ssc-learn-8668f",
     storageBucket: "ssc-learn-8668f.firebasestorage.app",
     messagingSenderId: "544438624841",
-    appId: "1:544438624841:web:036a4cb9c8525ef2269598",
+    appId: "1:036a4cb9c8525ef2269598",
     measurementId: "G-1G0MVP5076"
 };
-
-// INITIALIZE FIREBASE
 
 firebase.initializeApp(firebaseConfig);
 
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-// PAGE ELEMENTS
-
 const authPage = document.getElementById("authPage");
 const dashboard = document.getElementById("dashboard");
 const subjectPage = document.getElementById("subjectPage");
 const subjectContentPage = document.getElementById("subjectContentPage");
+const courseContentPage = document.getElementById("courseContentPage");
 const authMessage = document.getElementById("authMessage");
 
 let currentMode = "demo";
+let currentCourseSubject = "";
+let currentCourseSubjectName = "";
+let currentChapterId = "";
+let currentCourseView = "chapters";
 
-// SHOW AUTH MESSAGE
+const subjectTitles = {
+    mathematics:"Mathematics",
+    reasoning:"Reasoning",
+    english:"English",
+    "general-awareness":"General Awareness"
+};
 
-function showMessage(message, isError = false) {
-    authMessage.textContent = message;
-    authMessage.classList.toggle("error", isError);
+function showMessage(message,isError=false){
+    authMessage.textContent=message;
+    authMessage.classList.toggle("error",isError);
 }
 
-// BUTTON LOADING
-
-function setLoading(buttonId, loading, text) {
-    const button = document.getElementById(buttonId);
-    button.disabled = loading;
-    button.textContent = loading ? "Please wait..." : text;
+function setLoading(buttonId,loading,text){
+    const button=document.getElementById(buttonId);
+    button.disabled=loading;
+    button.textContent=loading?"Please wait...":text;
 }
 
-// LOGIN / REGISTER TABS
+function showForm(type){
+    const loginForm=document.getElementById("loginForm");
+    const registerForm=document.getElementById("registerForm");
 
-function showForm(type) {
-
-    const loginForm = document.getElementById("loginForm");
-    const registerForm = document.getElementById("registerForm");
-
-    authMessage.textContent = "";
+    authMessage.textContent="";
     authMessage.classList.remove("error");
 
-    if (type === "login") {
-
+    if(type==="login"){
         loginForm.classList.remove("hidden");
         registerForm.classList.add("hidden");
-
         document.getElementById("loginTab").classList.add("active");
         document.getElementById("registerTab").classList.remove("active");
-
-    } else {
-
+    }else{
         registerForm.classList.remove("hidden");
         loginForm.classList.add("hidden");
-
         document.getElementById("registerTab").classList.add("active");
         document.getElementById("loginTab").classList.remove("active");
     }
 }
 
-// FIREBASE ERROR MESSAGES
-
-function getErrorMessage(error) {
-
-    switch (error.code) {
-
-        case "auth/email-already-in-use":
-            return "This email is already registered. Please login.";
-
-        case "auth/invalid-email":
-            return "Please enter a valid email address.";
-
-        case "auth/weak-password":
-            return "Password must be at least 6 characters.";
-
+function getErrorMessage(error){
+    switch(error.code){
+        case "auth/email-already-in-use":return "This email is already registered. Please login.";
+        case "auth/invalid-email":return "Please enter a valid email address.";
+        case "auth/weak-password":return "Password must be at least 6 characters.";
         case "auth/user-not-found":
         case "auth/invalid-credential":
-        case "auth/wrong-password":
-            return "Incorrect email or password.";
-
-        case "auth/too-many-requests":
-            return "Too many attempts. Please try again later.";
-
-        case "auth/network-request-failed":
-            return "Network error. Check your internet connection.";
-
-        case "auth/unauthorized-domain":
-            return "This website domain is not authorized in Firebase.";
-
-        default:
-            return error.message || "Something went wrong. Please try again.";
+        case "auth/wrong-password":return "Incorrect email or password.";
+        case "auth/too-many-requests":return "Too many attempts. Please try again later.";
+        case "auth/network-request-failed":return "Network error. Check your internet connection.";
+        case "auth/unauthorized-domain":return "This website domain is not authorized in Firebase.";
+        default:return error.message||"Something went wrong. Please try again.";
     }
 }
 
-// STUDENT REGISTRATION
+// REGISTRATION
 
-document.getElementById("registerForm").addEventListener(
-"submit", async function(event) {
-
+document.getElementById("registerForm").addEventListener("submit",async function(event){
     event.preventDefault();
 
-    const name = document.getElementById("fullName").value.trim();
-    const email = document.getElementById("registerEmail").value.trim();
-    const password = document.getElementById("registerPassword").value;
-    const confirm = document.getElementById("confirmPassword").value;
+    const name=document.getElementById("fullName").value.trim();
+    const email=document.getElementById("registerEmail").value.trim();
+    const password=document.getElementById("registerPassword").value;
+    const confirm=document.getElementById("confirmPassword").value;
 
-    if (name.length < 2) {
-        showMessage("Please enter your full name.", true);
+    if(name.length<2){
+        showMessage("Please enter your full name.",true);
         return;
     }
 
-    if (password !== confirm) {
-        showMessage("Passwords do not match.", true);
+    if(password!==confirm){
+        showMessage("Passwords do not match.",true);
         return;
     }
 
-    setLoading("registerButton", true, "Create Account");
+    setLoading("registerButton",true,"Create Account");
     showMessage("");
 
-    try {
+    try{
+        const result=await auth.createUserWithEmailAndPassword(email,password);
 
-        const result = await auth.createUserWithEmailAndPassword(
-            email,
-            password
-        );
-
-        await result.user.updateProfile({
-            displayName: name
-        });
-
-        // SAVE STUDENT DETAILS IN FIRESTORE
+        await result.user.updateProfile({displayName:name});
 
         await db.collection("students").doc(result.user.uid).set({
-
-            name: name,
-            email: email,
-
-            createdAt:
-                firebase.firestore.FieldValue.serverTimestamp()
-
+            name:name,
+            email:email,
+            createdAt:firebase.firestore.FieldValue.serverTimestamp()
         });
 
         showMessage("Account created successfully!");
-
         document.getElementById("registerForm").reset();
 
-    } catch (error) {
-
-        console.error("Registration error:", error);
-
-        showMessage(getErrorMessage(error), true);
-
-    } finally {
-
-        setLoading("registerButton", false, "Create Account");
+    }catch(error){
+        console.error("Registration error:",error);
+        showMessage(getErrorMessage(error),true);
+    }finally{
+        setLoading("registerButton",false,"Create Account");
     }
 });
 
-// STUDENT LOGIN
+// LOGIN
 
-document.getElementById("loginForm").addEventListener(
-"submit", async function(event) {
-
+document.getElementById("loginForm").addEventListener("submit",async function(event){
     event.preventDefault();
 
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value;
+    const email=document.getElementById("loginEmail").value.trim();
+    const password=document.getElementById("loginPassword").value;
 
-    setLoading("loginButton", true, "Login");
+    setLoading("loginButton",true,"Login");
     showMessage("");
 
-    try {
-
-        await auth.signInWithEmailAndPassword(email, password);
-
+    try{
+        await auth.signInWithEmailAndPassword(email,password);
         document.getElementById("loginForm").reset();
-
-    } catch (error) {
-
-        showMessage(getErrorMessage(error), true);
-
-    } finally {
-
-        setLoading("loginButton", false, "Login");
+    }catch(error){
+        showMessage(getErrorMessage(error),true);
+    }finally{
+        setLoading("loginButton",false,"Login");
     }
 });
 
 // FORGOT PASSWORD
 
-async function forgotPassword() {
+async function forgotPassword(){
+    const email=document.getElementById("loginEmail").value.trim();
 
-    const email = document.getElementById("loginEmail").value.trim();
-
-    if (!email) {
-        showMessage("Enter your email address first.", true);
+    if(!email){
+        showMessage("Enter your email address first.",true);
         return;
     }
 
-    try {
-
+    try{
         await auth.sendPasswordResetEmail(email);
-
         showMessage("Password reset email sent. Check your inbox.");
-
-    } catch (error) {
-
-        showMessage(getErrorMessage(error), true);
+    }catch(error){
+        showMessage(getErrorMessage(error),true);
     }
 }
 
-// AUTHENTICATION STATE
+// AUTH STATE
 
-auth.onAuthStateChanged(function(user) {
-
-    if (user) {
-
-        const name = user.displayName ||
-                     user.email.split("@")[0];
-
-        document.getElementById("studentName").textContent = name;
+auth.onAuthStateChanged(function(user){
+    if(user){
+        const name=user.displayName||user.email.split("@")[0];
+        document.getElementById("studentName").textContent=name;
 
         authPage.classList.add("hidden");
         dashboard.classList.remove("hidden");
-
         subjectPage.classList.add("hidden");
         subjectContentPage.classList.add("hidden");
-
-    } else {
-
+        courseContentPage.classList.add("hidden");
+    }else{
         dashboard.classList.add("hidden");
         subjectPage.classList.add("hidden");
         subjectContentPage.classList.add("hidden");
-
+        courseContentPage.classList.add("hidden");
         authPage.classList.remove("hidden");
     }
 });
 
-// OPEN ACTUAL COURSE SUBJECTS
+// DASHBOARD NAVIGATION
 
-function buyCourse() {
+function buyCourse(){
     openSubjectSelection("course");
 }
 
-// OPEN DEMO SUBJECTS
-
-function openDemo() {
+function openDemo(){
     openSubjectSelection("demo");
 }
 
-// COMMON SUBJECT SELECTION PAGE
+function openSubjectSelection(mode){
+    currentMode=mode;
 
-function openSubjectSelection(mode) {
+    const title=document.getElementById("subjectPageTitle");
+    const description=document.getElementById("subjectPageDescription");
+    const accessMessage=document.getElementById("courseAccessMessage");
 
-    currentMode = mode;
-
-    const title = document.getElementById("subjectPageTitle");
-    const description = document.getElementById("subjectPageDescription");
-    const accessMessage = document.getElementById("courseAccessMessage");
-
-    accessMessage.textContent = "";
+    accessMessage.textContent="";
     accessMessage.classList.add("hidden");
 
-    if (mode === "demo") {
-
-        title.textContent = "Demo Subjects";
-
-        description.textContent =
-            "Choose a subject to explore the demo.";
-
-    } else {
-
-        title.textContent = "Smiling Buddha Course";
-
-        description.textContent =
-            "Choose a subject from your course.";
+    if(mode==="demo"){
+        title.textContent="Demo Subjects";
+        description.textContent="Choose a subject to explore the demo.";
+    }else{
+        title.textContent="Smiling Buddha Course";
+        description.textContent="Choose a subject from your course.";
     }
 
     dashboard.classList.add("hidden");
     subjectContentPage.classList.add("hidden");
+    courseContentPage.classList.add("hidden");
     subjectPage.classList.remove("hidden");
 }
 
-// OPEN INDIVIDUAL SUBJECT
+// SUBJECT SELECTION
 
-async function openSubject(subject) {
+async function openSubject(subject){
+    const title=subjectTitles[subject];
+    if(!title)return;
 
-    const titles = {
-
-        mathematics: "Mathematics",
-        reasoning: "Reasoning",
-        english: "English",
-        "general-awareness": "General Awareness"
-
-    };
-
-    if (!titles[subject]) return;
-
-    // DEMO ACCESS
-
-    if (currentMode === "demo") {
-
-        showSubjectContent(titles[subject]);
-
+    if(currentMode==="demo"){
+        showSubjectContent(title);
         return;
     }
 
-    // ACTUAL COURSE ACCESS CHECK
+    const user=auth.currentUser;
 
-    const user = auth.currentUser;
-
-    if (!user) {
-
+    if(!user){
         alert("Please login first.");
-
         return;
     }
 
-    const accessMessage =
-        document.getElementById("courseAccessMessage");
-
-    accessMessage.textContent = "";
+    const accessMessage=document.getElementById("courseAccessMessage");
+    accessMessage.textContent="";
     accessMessage.classList.add("hidden");
 
-    try {
+    try{
+        const studentDoc=await db.collection("students").doc(user.uid).get();
 
-        const studentDoc = await db.collection("students")
-            .doc(user.uid)
-            .get();
-
-        if (!studentDoc.exists ||
-            studentDoc.data().courseApproved !== true) {
-
-            accessMessage.textContent =
-                "Your course access is pending admin approval.";
-
+        if(!studentDoc.exists||studentDoc.data().courseApproved!==true){
+            accessMessage.textContent="Your course access is pending admin approval.";
             accessMessage.classList.remove("hidden");
-
             return;
         }
 
-        showSubjectContent(titles[subject]);
+        currentCourseSubject=subject;
+        currentCourseSubjectName=title;
+        currentCourseView="chapters";
+        currentChapterId="";
 
-    } catch (error) {
+        subjectPage.classList.add("hidden");
+        courseContentPage.classList.remove("hidden");
 
-        console.error("Course access error:", error);
+        await loadCourseChapters(subject);
 
-        accessMessage.textContent =
-            "Unable to check course access. Please try again.";
-
+    }catch(error){
+        console.error("Course access error:",error);
+        accessMessage.textContent="Unable to check course access. Please try again.";
         accessMessage.classList.remove("hidden");
     }
 }
 
-// SHOW SUBJECT CONTENT
+// LOAD CHAPTERS FROM FIRESTORE
 
-function showSubjectContent(title) {
+async function loadCourseChapters(subject){
+    const list=document.getElementById("courseContentList");
+    const heading=document.getElementById("courseContentTitle");
+    const description=document.getElementById("courseContentDescription");
+    const message=document.getElementById("courseContentMessage");
+    const backButton=document.getElementById("courseBackButton");
 
-    document.getElementById("subjectContentTitle").textContent =
-        title;
+    currentCourseView="chapters";
+    currentChapterId="";
 
-    if (currentMode === "demo") {
+    heading.textContent=currentCourseSubjectName;
+    description.textContent="Select a chapter to continue.";
+    message.textContent="";
+    backButton.textContent="Back to Subjects";
+    list.innerHTML='<p class="content-status">Loading chapters...</p>';
 
-        document.getElementById("subjectContentDescription").textContent =
-            "Demo lessons for " + title + " will be added here later.";
+    try{
+        const snapshot=await db.collection("courseChapters")
+            .where("active","==",true)
+            .get();
 
-    } else {
+        const chapters=[];
 
-        document.getElementById("subjectContentDescription").textContent =
-            "Course lessons for " + title + " will be added here later.";
+        snapshot.forEach(doc=>{
+            const data=doc.data();
+
+            if(data.subjectId===subject){
+                chapters.push({
+                    id:doc.id,
+                    name:data.name||"Untitled Chapter",
+                    order:Number(data.order)||0
+                });
+            }
+        });
+
+        chapters.sort((a,b)=>a.order-b.order);
+
+        list.innerHTML="";
+
+        if(chapters.length===0){
+            list.innerHTML='<p class="content-status">No chapters available yet.</p>';
+            return;
+        }
+
+        chapters.forEach(chapter=>{
+            const card=document.createElement("div");
+            card.className="content-item";
+
+            const button=document.createElement("button");
+            button.className="main-btn";
+            button.textContent=chapter.name;
+            button.addEventListener("click",()=>loadCourseTopics(chapter));
+
+            card.appendChild(button);
+            list.appendChild(card);
+        });
+
+    }catch(error){
+        console.error("Chapter loading error:",error);
+        list.innerHTML='<p class="content-status">Unable to load chapters. Please try again.</p>';
     }
+}
+
+// LOAD TOPICS FROM FIRESTORE
+
+async function loadCourseTopics(chapter){
+    const list=document.getElementById("courseContentList");
+    const heading=document.getElementById("courseContentTitle");
+    const description=document.getElementById("courseContentDescription");
+    const message=document.getElementById("courseContentMessage");
+    const backButton=document.getElementById("courseBackButton");
+
+    currentCourseView="topics";
+    currentChapterId=chapter.id;
+
+    heading.textContent=chapter.name;
+    description.textContent="Choose a topic to start learning.";
+    message.textContent="";
+    backButton.textContent="Back to Chapters";
+    list.innerHTML='<p class="content-status">Loading topics...</p>';
+
+    try{
+        const snapshot=await db.collection("courseTopics")
+            .where("active","==",true)
+            .get();
+
+        const topics=[];
+
+        snapshot.forEach(doc=>{
+            const data=doc.data();
+
+            if(data.subjectId===currentCourseSubject &&
+               data.chapterId===chapter.id){
+                topics.push({
+                    id:doc.id,
+                    name:data.name||"Untitled Topic",
+                    order:Number(data.order)||0
+                });
+            }
+        });
+
+        topics.sort((a,b)=>a.order-b.order);
+
+        list.innerHTML="";
+
+        if(topics.length===0){
+            list.innerHTML='<p class="content-status">No topics available in this chapter yet.</p>';
+            return;
+        }
+
+        topics.forEach(topic=>{
+            const card=document.createElement("div");
+            card.className="content-item";
+
+            const button=document.createElement("button");
+            button.className="main-btn";
+            button.textContent=topic.name;
+            button.addEventListener("click",()=>openCourseTopic(topic));
+
+            card.appendChild(button);
+            list.appendChild(card);
+        });
+
+    }catch(error){
+        console.error("Topic loading error:",error);
+        list.innerHTML='<p class="content-status">Unable to load topics. Please try again.</p>';
+    }
+}
+
+// OPEN TOPIC PLACEHOLDER
+
+function openCourseTopic(topic){
+    const list=document.getElementById("courseContentList");
+
+    document.getElementById("courseContentTitle").textContent=topic.name;
+    document.getElementById("courseContentDescription").textContent=
+        "You have opened this topic.";
+
+    list.innerHTML="";
+
+    const placeholder=document.createElement("div");
+    placeholder.className="topic-placeholder";
+    placeholder.textContent=
+        "Questions and lessons for "+topic.name+
+        " will be added here in the next development stage.";
+
+    list.appendChild(placeholder);
+
+    document.getElementById("courseBackButton").textContent="Back to Topics";
+    currentCourseView="topic";
+}
+
+// COURSE BACK BUTTON
+
+function courseGoBack(){
+    if(currentCourseView==="topic"){
+        const chapterName=document.getElementById("courseContentTitle").textContent;
+        loadCourseTopics({
+            id:currentChapterId,
+            name:chapterName
+        });
+        return;
+    }
+
+    if(currentCourseView==="topics"){
+        loadCourseChapters(currentCourseSubject);
+        return;
+    }
+
+    courseContentPage.classList.add("hidden");
+    subjectPage.classList.remove("hidden");
+}
+
+// DEMO SUBJECT CONTENT
+
+function showSubjectContent(title){
+    document.getElementById("subjectContentTitle").textContent=title;
+
+    document.getElementById("subjectContentDescription").textContent=
+        "Demo lessons for "+title+" will be added here later.";
 
     subjectPage.classList.add("hidden");
     subjectContentPage.classList.remove("hidden");
 }
 
-// BACK TO SUBJECTS
-
-function backToSubjects() {
-
+function backToSubjects(){
     subjectContentPage.classList.add("hidden");
     subjectPage.classList.remove("hidden");
 }
 
-// BACK TO DASHBOARD
-
-function backToDashboard() {
-
+function backToDashboard(){
     subjectPage.classList.add("hidden");
     subjectContentPage.classList.add("hidden");
-
+    courseContentPage.classList.add("hidden");
     dashboard.classList.remove("hidden");
 }
 
 // LOGOUT
 
-async function logout() {
-
-    try {
-
+async function logout(){
+    try{
         await auth.signOut();
-
-    } catch (error) {
-
+    }catch(error){
         alert(getErrorMessage(error));
     }
 }
 
 </script>
-
 </body>
 </html>
