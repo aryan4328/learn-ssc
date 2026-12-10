@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,972 +5,295 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F7F3E9">
 <title>SSC LEARN</title>
-
 <style>
-:root {
-    --ivory:#F7F3E9;
-    --green:#183D35;
-    --gold:#C5A45D;
-    --charcoal:#292D2B;
-    --white:#FFFFFF;
-}
-
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:var(--ivory);color:var(--charcoal);min-height:100vh}
-button{cursor:pointer;border:none}
-.hidden{display:none!important}
-
+:root{--ivory:#F7F3E9;--green:#183D35;--gold:#C5A45D;--charcoal:#292D2B}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:var(--ivory);color:var(--charcoal);min-height:100vh}
+button{cursor:pointer;border:0}.hidden{display:none!important}
 .auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.auth-card{background:white;width:100%;max-width:410px;padding:35px 28px;border-radius:16px;box-shadow:0 8px 30px rgba(24,61,53,.08)}
+.auth-card{background:#fff;width:100%;max-width:410px;padding:35px 28px;border-radius:16px;box-shadow:0 8px 30px #183d3514}
 .brand{text-align:center;color:var(--green);font-size:29px;font-weight:bold;letter-spacing:1px}
 .tagline{text-align:center;color:#777;font-size:13px;margin:8px 0 28px}
 .tabs{display:flex;border-bottom:1px solid #e5e1d8;margin-bottom:25px}
 .tab{flex:1;background:transparent;padding:12px;color:#777;font-size:15px}
 .tab.active{color:var(--green);font-weight:bold;border-bottom:3px solid var(--gold)}
-h2{color:var(--green);margin-bottom:20px;font-size:23px}
-.field{margin-bottom:16px}
-.field label{display:block;margin-bottom:7px;font-size:14px;font-weight:bold}
-.field input{width:100%;padding:13px;border:1px solid #dedbd2;border-radius:8px;outline:none;font-size:15px;background:white}
-.field input:focus{border-color:var(--green)}
-.forgot{text-align:right;margin:-5px 0 18px}
-.forgot button,.switch-text button{background:none;color:var(--green);font-weight:bold;font-size:13px}
+h2{color:var(--green);margin:0 0 20px;font-size:23px}
+.field{margin-bottom:16px}.field label{display:block;margin-bottom:7px;font-size:14px;font-weight:bold}
+.field input{width:100%;padding:13px;border:1px solid #dedbd2;border-radius:8px;font-size:15px}
+.forgot{text-align:right;margin:-5px 0 18px}.forgot button,.switch-text button{background:none;color:var(--green);font-weight:bold}
 .main-btn{width:100%;background:var(--green);color:white;padding:14px;border-radius:8px;font-size:16px;font-weight:bold}
-.main-btn:hover{background:#245449}
-.main-btn:disabled{opacity:.65;cursor:wait}
-.switch-text{text-align:center;margin-top:20px;font-size:14px}
-.message{text-align:center;font-size:13px;margin-top:14px;color:var(--green);line-height:1.5}
-.message.error{color:#b42318}
-
-/* DASHBOARD */
-
-.dashboard{min-height:100vh}
-.header{background:var(--green);color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px}
-.header h1{font-size:23px;letter-spacing:1px}
-.logout-btn{background:transparent;border:1px solid var(--gold);color:white;padding:9px 16px;border-radius:7px}
-.welcome{text-align:center;padding:40px 15px 25px}
-.welcome h2{font-size:27px;margin-bottom:8px}
-.welcome p{color:#777;font-size:14px}
+.main-btn:disabled{opacity:.5}.switch-text{text-align:center;margin-top:20px;font-size:14px}
+.message{text-align:center;font-size:13px;margin-top:14px;color:var(--green);line-height:1.5}.message.error{color:#b42318}
+.dashboard{min-height:100vh}.header{background:var(--green);color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
+.header h1{font-size:23px}.logout-btn{background:transparent;border:1px solid var(--gold);color:white;padding:9px 16px;border-radius:7px}
+.welcome{text-align:center;padding:40px 15px 25px}.welcome h2{font-size:27px;margin-bottom:8px}.welcome p{color:#777;font-size:14px}
 .options{width:90%;max-width:850px;margin:10px auto 40px;display:grid;grid-template-columns:1fr;gap:18px}
-.option-card{background:white;border-radius:13px;padding:25px;border:1px solid #e9e3d6;box-shadow:0 5px 18px rgba(24,61,53,.05)}
-.option-card h3{color:var(--green);font-size:20px;margin-bottom:12px}
-.price{color:var(--gold);font-size:27px;font-weight:bold;margin-bottom:17px}
-.option-card .main-btn{max-width:180px}
-.notice-card{min-height:110px}
-
-/* CONTENT PAGES */
-
+.option-card{background:white;border-radius:13px;padding:25px;border:1px solid #e9e3d6;box-shadow:0 5px 18px #183d350d}
+.option-card h3{color:var(--green);font-size:20px;margin:0 0 12px}.price{color:var(--gold);font-size:27px;font-weight:bold;margin-bottom:17px}
+.option-card .main-btn{max-width:180px}.notice-card{min-height:110px}
 .page-section{width:90%;max-width:850px;margin:20px auto;background:white;padding:25px;border-radius:12px}
-.page-section h2{margin-bottom:15px}
-.page-section>p{line-height:1.6}
-.subject-options{width:100%;max-width:100%;margin:22px auto 10px}
+.page-section>p{line-height:1.6}.subject-options{width:100%;max-width:100%;margin:22px auto 10px}
 .back-btn{background:var(--green);color:white;padding:10px 18px;border-radius:7px;margin-top:20px}
 .content-list{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}
 .content-item{background:#fff;border:1px solid #e9e3d6;border-radius:10px;padding:16px}
-.content-item .main-btn{margin-top:0}
 .content-status{color:#777;text-align:center;padding:20px;font-size:14px}
-.topic-placeholder{background:var(--ivory);border:1px solid #e9e3d6;padding:20px;border-radius:10px;margin-top:20px;line-height:1.6}
-
-/* QUESTION SYSTEM */
-
 .question-card{background:#fff;border:1px solid #e9e3d6;border-radius:12px;padding:20px;margin-top:20px}
 .question-counter{color:#777;font-size:13px;margin-bottom:15px}
 .question-text{font-size:18px;line-height:1.6;color:var(--green);font-weight:bold;margin-bottom:20px}
-.answer-input{width:100%;padding:14px;border:1px solid #dedbd2;border-radius:8px;font-size:16px;outline:none}
-.answer-input:focus{border-color:var(--green)}
-.check-btn{margin-top:14px}
-.answer-feedback{margin-top:18px;padding:15px;border-radius:9px;line-height:1.6;overflow-wrap:anywhere}
+.answer-input{width:100%;padding:14px;border:1px solid #dedbd2;border-radius:8px;font-size:16px}
+.check-btn{margin-top:14px}.answer-feedback{margin-top:18px;padding:15px;border-radius:9px;line-height:1.6;overflow-wrap:anywhere}
 .answer-correct{background:#eaf5ed;color:#17652c;border:1px solid #b9ddc1}
 .answer-wrong{background:#fff0ed;color:#a52b20;border:1px solid #efc2ba}
 .answer-explanation{margin-top:12px;padding-top:12px;border-top:1px solid #ddd}
-.question-navigation{display:flex;gap:10px;margin-top:20px}
-.question-navigation button{flex:1;margin-top:0}
+.question-navigation{display:flex;gap:10px;margin-top:20px}.question-navigation button{flex:1;margin-top:0}
 .question-navigation button:disabled{opacity:.45;cursor:not-allowed}
 .progress-info{margin-top:15px;color:#777;font-size:13px;text-align:center}
 .score-card{background:var(--ivory);border:1px solid #e9e3d6;padding:18px;border-radius:10px;text-align:center;margin-top:20px}
-.score-card h3{color:var(--green);margin-bottom:10px}
-.score-card p{margin:7px 0}
-
-@media(min-width:700px){
-    .options{grid-template-columns:repeat(2,1fr)}
-    .content-list{grid-template-columns:repeat(2,1fr)}
-}
+.score-card h3{color:var(--green);margin-bottom:10px}.score-card p{margin:7px 0}
+@media(min-width:700px){.options,.content-list{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
-
 <body>
-
-<!-- LOGIN AND REGISTER -->
-
-<section class="auth-page" id="authPage">
-<div class="auth-card">
-
-<div class="brand">SSC LEARN</div>
-<p class="tagline">Your learning journey starts here</p>
-
-<div class="tabs">
-<button class="tab active" id="loginTab" onclick="showForm('login')">Login</button>
-<button class="tab" id="registerTab" onclick="showForm('register')">Register</button>
-</div>
-
-<form id="loginForm">
-<h2>Welcome Back</h2>
-<div class="field">
-<label>Email Address</label>
-<input type="email" id="loginEmail" required placeholder="Enter your email">
-</div>
-<div class="field">
-<label>Password</label>
-<input type="password" id="loginPassword" required placeholder="Enter your password">
-</div>
-<div class="forgot">
-<button type="button" onclick="forgotPassword()">Forgot Password?</button>
-</div>
+<section class="auth-page" id="authPage"><div class="auth-card">
+<div class="brand">SSC LEARN</div><p class="tagline">Your learning journey starts here</p>
+<div class="tabs"><button class="tab active" id="loginTab" onclick="showForm('login')">Login</button><button class="tab" id="registerTab" onclick="showForm('register')">Register</button></div>
+<form id="loginForm"><h2>Welcome Back</h2>
+<div class="field"><label>Email Address</label><input type="email" id="loginEmail" required placeholder="Enter your email"></div>
+<div class="field"><label>Password</label><input type="password" id="loginPassword" required placeholder="Enter your password"></div>
+<div class="forgot"><button type="button" onclick="forgotPassword()">Forgot Password?</button></div>
 <button class="main-btn" id="loginButton" type="submit">Login</button>
-<p class="switch-text">Don't have an account?
-<button type="button" onclick="showForm('register')">Register</button>
-</p>
-</form>
-
-<form id="registerForm" class="hidden">
-<h2>Create Account</h2>
-<div class="field">
-<label>Full Name</label>
-<input type="text" id="fullName" required placeholder="Enter your full name">
-</div>
-<div class="field">
-<label>Email Address</label>
-<input type="email" id="registerEmail" required placeholder="Enter your email">
-</div>
-<div class="field">
-<label>Password</label>
-<input type="password" id="registerPassword" required minlength="6" placeholder="Create a password">
-</div>
-<div class="field">
-<label>Confirm Password</label>
-<input type="password" id="confirmPassword" required placeholder="Confirm your password">
-</div>
+<p class="switch-text">Don't have an account? <button type="button" onclick="showForm('register')">Register</button></p></form>
+<form id="registerForm" class="hidden"><h2>Create Account</h2>
+<div class="field"><label>Full Name</label><input type="text" id="fullName" required placeholder="Enter your full name"></div>
+<div class="field"><label>Email Address</label><input type="email" id="registerEmail" required placeholder="Enter your email"></div>
+<div class="field"><label>Password</label><input type="password" id="registerPassword" required minlength="6" placeholder="Create a password"></div>
+<div class="field"><label>Confirm Password</label><input type="password" id="confirmPassword" required placeholder="Confirm your password"></div>
 <button class="main-btn" id="registerButton" type="submit">Create Account</button>
-<p class="switch-text">Already have an account?
-<button type="button" onclick="showForm('login')">Login</button>
-</p>
-</form>
+<p class="switch-text">Already have an account? <button type="button" onclick="showForm('login')">Login</button></p></form>
+<p class="message" id="authMessage"></p></div></section>
 
-<p class="message" id="authMessage"></p>
-</div>
-</section>
-
-<!-- DASHBOARD -->
-
-<section class="dashboard hidden" id="dashboard">
-<header class="header">
-<h1>SSC LEARN</h1>
-<button class="logout-btn" onclick="logout()">Logout</button>
-</header>
-
-<div class="welcome">
-<h2>Welcome, <span id="studentName">Student</span></h2>
-<p>Choose an option to continue</p>
-</div>
-
+<section class="dashboard hidden" id="dashboard"><header class="header"><h1>SSC LEARN</h1><button class="logout-btn" onclick="logout()">Logout</button></header>
+<div class="welcome"><h2>Welcome, <span id="studentName">Student</span></h2><p>Choose an option to continue</p></div>
 <div class="options">
-<div class="option-card">
-<h3>Smiling Buddha Course</h3>
-<div class="price">₹49</div>
-<button class="main-btn" onclick="buyCourse()">Buy Now</button>
-</div>
+<div class="option-card"><h3>Smiling Buddha Course</h3><div class="price">₹49</div><button class="main-btn" onclick="buyCourse()">Buy Now</button></div>
+<div class="option-card"><h3>Demo</h3><button class="main-btn" onclick="openDemo()">Open Demo</button></div>
+<div class="option-card notice-card"><h3>Notice</h3><div id="noticeContent"></div></div>
+</div></section>
 
-<div class="option-card">
-<h3>Demo</h3>
-<button class="main-btn" onclick="openDemo()">Open Demo</button>
-</div>
-
-<div class="option-card notice-card">
-<h3>Notice</h3>
-<div id="noticeContent"></div>
-</div>
-</div>
-</section>
-
-<!-- SUBJECT SELECTION -->
-
-<section class="page-section hidden" id="subjectPage">
-<h2 id="subjectPageTitle">Choose Subject</h2>
-<p id="subjectPageDescription">Select a subject to continue.</p>
-
+<section class="page-section hidden" id="subjectPage"><h2 id="subjectPageTitle">Choose Subject</h2><p id="subjectPageDescription">Select a subject to continue.</p>
 <div class="options subject-options">
-<div class="option-card">
-<h3>Mathematics</h3>
-<button class="main-btn" onclick="openSubject('mathematics')">Open</button>
-</div>
-<div class="option-card">
-<h3>Reasoning</h3>
-<button class="main-btn" onclick="openSubject('reasoning')">Open</button>
-</div>
-<div class="option-card">
-<h3>English</h3>
-<button class="main-btn" onclick="openSubject('english')">Open</button>
-</div>
-<div class="option-card">
-<h3>General Awareness</h3>
-<button class="main-btn" onclick="openSubject('general-awareness')">Open</button>
-</div>
-</div>
+<div class="option-card"><h3>Mathematics</h3><button class="main-btn" onclick="openSubject('mathematics')">Open</button></div>
+<div class="option-card"><h3>Reasoning</h3><button class="main-btn" onclick="openSubject('reasoning')">Open</button></div>
+<div class="option-card"><h3>English</h3><button class="main-btn" onclick="openSubject('english')">Open</button></div>
+<div class="option-card"><h3>General Awareness</h3><button class="main-btn" onclick="openSubject('general-awareness')">Open</button></div>
+</div><p class="message error hidden" id="courseAccessMessage"></p><button class="back-btn" onclick="backToDashboard()">Back to Dashboard</button></section>
 
-<p class="message error hidden" id="courseAccessMessage"></p>
-<button class="back-btn" onclick="backToDashboard()">Back to Dashboard</button>
-</section>
+<section class="page-section hidden" id="courseContentPage"><h2 id="courseContentTitle">Mathematics</h2><p id="courseContentDescription">Select a chapter.</p>
+<div id="courseContentList" class="content-list"><p class="content-status">Loading...</p></div>
+<p id="courseContentMessage" class="message"></p><button class="back-btn" id="courseBackButton" onclick="courseGoBack()">Back</button></section>
 
-<!-- COURSE CHAPTERS AND TOPICS -->
-
-<section class="page-section hidden" id="courseContentPage">
-<h2 id="courseContentTitle">Mathematics</h2>
-<p id="courseContentDescription">Select a chapter.</p>
-
-<div id="courseContentList" class="content-list">
-<p class="content-status">Loading...</p>
-</div>
-
-<p id="courseContentMessage" class="message"></p>
-
-<button class="back-btn" id="courseBackButton" onclick="courseGoBack()">Back</button>
-</section>
-
-<!-- DEMO SUBJECT CONTENT -->
-
-<section class="page-section hidden" id="subjectContentPage">
-<h2 id="subjectContentTitle">Subject</h2>
-<p id="subjectContentDescription">Demo lessons will be added here later.</p>
-<button class="back-btn" onclick="backToSubjects()">Back to Subjects</button>
-</section>
-
-<!-- FIREBASE SDK -->
+<section class="page-section hidden" id="subjectContentPage"><h2 id="subjectContentTitle">Subject</h2><p id="subjectContentDescription">Demo lessons will be added here later.</p><button class="back-btn" onclick="backToSubjects()">Back to Subjects</button></section>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-
 <script>
-
-// FIREBASE CONFIGURATION
-
-const firebaseConfig = {
-    apiKey: "AIzaSyAyKtFLs57rHNuB3wwpGeG6k2iEX_bdfRM",
-    authDomain: "ssc-learn-8668f.firebaseapp.com",
-    projectId: "ssc-learn-8668f",
-    storageBucket: "ssc-learn-8668f.firebasestorage.app",
-    messagingSenderId: "544438624841",
-    appId: "1:544438624841:web:036a4cb9c8525ef2269598",
-    measurementId: "G-1G0MVP5076"
+const firebaseConfig={
+ apiKey:"AIzaSyAyKtFLs57rHNuB3wwpGeG6k2iEX_bdfRM",
+ authDomain:"ssc-learn-8668f.firebaseapp.com",
+ projectId:"ssc-learn-8668f",
+ storageBucket:"ssc-learn-8668f.firebasestorage.app",
+ messagingSenderId:"544438624841",
+ appId:"1:544438624841:web:036a4cb9c8525ef2269598",
+ measurementId:"G-1G0MVP5076"
 };
-
 firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore();
+const authPage=document.getElementById("authPage"),dashboard=document.getElementById("dashboard");
+const subjectPage=document.getElementById("subjectPage"),subjectContentPage=document.getElementById("subjectContentPage");
+const courseContentPage=document.getElementById("courseContentPage"),authMessage=document.getElementById("authMessage");
+let currentMode="demo",currentCourseSubject="",currentCourseSubjectName="",currentChapterId="",currentChapterName="",currentCourseView="chapters";
+let currentQuestions=[],currentQuestionIndex=0,correctCount=0,incorrectCount=0,answeredQuestions={};
+const subjectTitles={mathematics:"Mathematics",reasoning:"Reasoning",english:"English","general-awareness":"General Awareness"};
 
-const auth = firebase.auth();
-const db = firebase.firestore();
-
-const authPage = document.getElementById("authPage");
-const dashboard = document.getElementById("dashboard");
-const subjectPage = document.getElementById("subjectPage");
-const subjectContentPage = document.getElementById("subjectContentPage");
-const courseContentPage = document.getElementById("courseContentPage");
-const authMessage = document.getElementById("authMessage");
-
-let currentMode = "demo";
-let currentCourseSubject = "";
-let currentCourseSubjectName = "";
-let currentChapterId = "";
-let currentChapterName = "";
-let currentCourseView = "chapters";
-
-let currentQuestions = [];
-let currentQuestionIndex = 0;
-let correctCount = 0;
-let incorrectCount = 0;
-let answeredQuestions = {};
-
-const subjectTitles = {
-    mathematics:"Mathematics",
-    reasoning:"Reasoning",
-    english:"English",
-    "general-awareness":"General Awareness"
-};
-
-// COMMON MESSAGE
-
-function showMessage(message,isError=false){
-    authMessage.textContent=message;
-    authMessage.classList.toggle("error",isError);
-}
-
-function setLoading(buttonId,loading,text){
-    const button=document.getElementById(buttonId);
-    button.disabled=loading;
-    button.textContent=loading?"Please wait...":text;
-}
-
-// LOGIN / REGISTER TABS
-
+function showMessage(message,isError=false){authMessage.textContent=message;authMessage.classList.toggle("error",isError)}
+function setLoading(id,loading,label){const b=document.getElementById(id);b.disabled=loading;b.textContent=loading?"Please wait...":label}
 function showForm(type){
-    const loginForm=document.getElementById("loginForm");
-    const registerForm=document.getElementById("registerForm");
-
-    authMessage.textContent="";
-    authMessage.classList.remove("error");
-
-    if(type==="login"){
-        loginForm.classList.remove("hidden");
-        registerForm.classList.add("hidden");
-        document.getElementById("loginTab").classList.add("active");
-        document.getElementById("registerTab").classList.remove("active");
-    }else{
-        registerForm.classList.remove("hidden");
-        loginForm.classList.add("hidden");
-        document.getElementById("registerTab").classList.add("active");
-        document.getElementById("loginTab").classList.remove("active");
-    }
+ const l=document.getElementById("loginForm"),r=document.getElementById("registerForm");
+ authMessage.textContent="";authMessage.classList.remove("error");
+ if(type==="login"){l.classList.remove("hidden");r.classList.add("hidden");loginTab.classList.add("active");registerTab.classList.remove("active")}
+ else{r.classList.remove("hidden");l.classList.add("hidden");registerTab.classList.add("active");loginTab.classList.remove("active")}
 }
-
-// FIREBASE ERROR MESSAGES
-
-function getErrorMessage(error){
-    switch(error.code){
-        case "auth/email-already-in-use":return "This email is already registered. Please login.";
-        case "auth/invalid-email":return "Please enter a valid email address.";
-        case "auth/weak-password":return "Password must be at least 6 characters.";
-        case "auth/user-not-found":
-        case "auth/invalid-credential":
-        case "auth/wrong-password":return "Incorrect email or password.";
-        case "auth/too-many-requests":return "Too many attempts. Please try again later.";
-        case "auth/network-request-failed":return "Network error. Check your internet connection.";
-        case "auth/unauthorized-domain":return "This website domain is not authorized in Firebase.";
-        default:return error.message||"Something went wrong. Please try again.";
-    }
+function getErrorMessage(e){
+ switch(e.code){
+ case "auth/email-already-in-use":return "This email is already registered. Please login.";
+ case "auth/invalid-email":return "Please enter a valid email address.";
+ case "auth/weak-password":return "Password must be at least 6 characters.";
+ case "auth/user-not-found":case "auth/invalid-credential":case "auth/wrong-password":return "Incorrect email or password.";
+ case "auth/too-many-requests":return "Too many attempts. Please try again later.";
+ case "auth/network-request-failed":return "Network error. Check your internet connection.";
+ case "auth/unauthorized-domain":return "This website domain is not authorized in Firebase.";
+ default:return e.message||"Something went wrong. Please try again."
+ }
 }
-
-// STUDENT REGISTRATION
-
-document.getElementById("registerForm").addEventListener("submit",async function(event){
-    event.preventDefault();
-
-    const name=document.getElementById("fullName").value.trim();
-    const email=document.getElementById("registerEmail").value.trim();
-    const password=document.getElementById("registerPassword").value;
-    const confirm=document.getElementById("confirmPassword").value;
-
-    if(name.length<2){
-        showMessage("Please enter your full name.",true);
-        return;
-    }
-
-    if(password!==confirm){
-        showMessage("Passwords do not match.",true);
-        return;
-    }
-
-    setLoading("registerButton",true,"Create Account");
-    showMessage("");
-
-    try{
-        const result=await auth.createUserWithEmailAndPassword(email,password);
-
-        await result.user.updateProfile({displayName:name});
-
-        await db.collection("students").doc(result.user.uid).set({
-            name:name,
-            email:email,
-            createdAt:firebase.firestore.FieldValue.serverTimestamp()
-        });
-
-        showMessage("Account created successfully!");
-        document.getElementById("registerForm").reset();
-
-    }catch(error){
-        console.error("Registration error:",error);
-        showMessage(getErrorMessage(error),true);
-    }finally{
-        setLoading("registerButton",false,"Create Account");
-    }
+document.getElementById("registerForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const name=fullName.value.trim(),email=registerEmail.value.trim(),password=registerPassword.value,confirm=confirmPassword.value;
+ if(name.length<2){showMessage("Please enter your full name.",true);return}
+ if(password!==confirm){showMessage("Passwords do not match.",true);return}
+ setLoading("registerButton",true,"Create Account");showMessage("");
+ try{
+  const result=await auth.createUserWithEmailAndPassword(email,password);
+  await result.user.updateProfile({displayName:name});
+  await db.collection("students").doc(result.user.uid).set({name,email,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  showMessage("Account created successfully!");document.getElementById("registerForm").reset();
+ }catch(error){console.error(error);showMessage(getErrorMessage(error),true)}
+ finally{setLoading("registerButton",false,"Create Account")}
 });
-
-// STUDENT LOGIN
-
-document.getElementById("loginForm").addEventListener("submit",async function(event){
-    event.preventDefault();
-
-    const email=document.getElementById("loginEmail").value.trim();
-    const password=document.getElementById("loginPassword").value;
-
-    setLoading("loginButton",true,"Login");
-    showMessage("");
-
-    try{
-        await auth.signInWithEmailAndPassword(email,password);
-        document.getElementById("loginForm").reset();
-    }catch(error){
-        showMessage(getErrorMessage(error),true);
-    }finally{
-        setLoading("loginButton",false,"Login");
-    }
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();const email=loginEmail.value.trim(),password=loginPassword.value;
+ setLoading("loginButton",true,"Login");showMessage("");
+ try{await auth.signInWithEmailAndPassword(email,password);document.getElementById("loginForm").reset()}
+ catch(error){showMessage(getErrorMessage(error),true)}
+ finally{setLoading("loginButton",false,"Login")}
 });
-
-// FORGOT PASSWORD
-
 async function forgotPassword(){
-    const email=document.getElementById("loginEmail").value.trim();
-
-    if(!email){
-        showMessage("Enter your email address first.",true);
-        return;
-    }
-
-    try{
-        await auth.sendPasswordResetEmail(email);
-        showMessage("Password reset email sent. Check your inbox.");
-    }catch(error){
-        showMessage(getErrorMessage(error),true);
-    }
+ const email=loginEmail.value.trim();if(!email){showMessage("Enter your email address first.",true);return}
+ try{await auth.sendPasswordResetEmail(email);showMessage("Password reset email sent. Check your inbox.")}
+ catch(error){showMessage(getErrorMessage(error),true)}
 }
-
-// AUTHENTICATION STATE
-
-auth.onAuthStateChanged(function(user){
-    if(user){
-        const name=user.displayName||user.email.split("@")[0];
-        document.getElementById("studentName").textContent=name;
-
-        authPage.classList.add("hidden");
-        dashboard.classList.remove("hidden");
-        subjectPage.classList.add("hidden");
-        subjectContentPage.classList.add("hidden");
-        courseContentPage.classList.add("hidden");
-    }else{
-        dashboard.classList.add("hidden");
-        subjectPage.classList.add("hidden");
-        subjectContentPage.classList.add("hidden");
-        courseContentPage.classList.add("hidden");
-        authPage.classList.remove("hidden");
-    }
+auth.onAuthStateChanged(user=>{
+ if(user){
+  studentName.textContent=user.displayName||(user.email?user.email.split("@")[0]:"Student");
+  authPage.classList.add("hidden");dashboard.classList.remove("hidden");
+  subjectPage.classList.add("hidden");subjectContentPage.classList.add("hidden");courseContentPage.classList.add("hidden");
+ }else{
+  dashboard.classList.add("hidden");subjectPage.classList.add("hidden");subjectContentPage.classList.add("hidden");courseContentPage.classList.add("hidden");authPage.classList.remove("hidden");
+ }
 });
-
-// DASHBOARD NAVIGATION
-
-function buyCourse(){
-    openSubjectSelection("course");
-}
-
-function openDemo(){
-    openSubjectSelection("demo");
-}
-
+function buyCourse(){openSubjectSelection("course")}
+function openDemo(){openSubjectSelection("demo")}
 function openSubjectSelection(mode){
-    currentMode=mode;
-
-    const title=document.getElementById("subjectPageTitle");
-    const description=document.getElementById("subjectPageDescription");
-    const accessMessage=document.getElementById("courseAccessMessage");
-
-    accessMessage.textContent="";
-    accessMessage.classList.add("hidden");
-
-    if(mode==="demo"){
-        title.textContent="Demo Subjects";
-        description.textContent="Choose a subject to explore the demo.";
-    }else{
-        title.textContent="Smiling Buddha Course";
-        description.textContent="Choose a subject from your course.";
-    }
-
-    dashboard.classList.add("hidden");
-    subjectContentPage.classList.add("hidden");
-    courseContentPage.classList.add("hidden");
-    subjectPage.classList.remove("hidden");
+ currentMode=mode;courseAccessMessage.textContent="";courseAccessMessage.classList.add("hidden");
+ subjectPageTitle.textContent=mode==="demo"?"Demo Subjects":"Smiling Buddha Course";
+ subjectPageDescription.textContent=mode==="demo"?"Choose a subject to explore the demo.":"Choose a subject from your course.";
+ dashboard.classList.add("hidden");subjectContentPage.classList.add("hidden");courseContentPage.classList.add("hidden");subjectPage.classList.remove("hidden");
 }
-
-// SUBJECT SELECTION
-
 async function openSubject(subject){
-    const title=subjectTitles[subject];
-    if(!title)return;
-
-    if(currentMode==="demo"){
-        showSubjectContent(title);
-        return;
-    }
-
-    const user=auth.currentUser;
-
-    if(!user){
-        alert("Please login first.");
-        return;
-    }
-
-    const accessMessage=document.getElementById("courseAccessMessage");
-    accessMessage.textContent="";
-    accessMessage.classList.add("hidden");
-
-    try{
-        const studentDoc=await db.collection("students").doc(user.uid).get();
-
-        if(!studentDoc.exists||studentDoc.data().courseApproved!==true){
-            accessMessage.textContent="Your course access is pending admin approval.";
-            accessMessage.classList.remove("hidden");
-            return;
-        }
-
-        currentCourseSubject=subject;
-        currentCourseSubjectName=title;
-        currentCourseView="chapters";
-        currentChapterId="";
-        currentChapterName="";
-
-        subjectPage.classList.add("hidden");
-        courseContentPage.classList.remove("hidden");
-
-        await loadCourseChapters(subject);
-
-    }catch(error){
-        console.error("Course access error:",error);
-        accessMessage.textContent="Unable to check course access. Please try again.";
-        accessMessage.classList.remove("hidden");
-    }
+ const title=subjectTitles[subject];if(!title)return;
+ if(currentMode==="demo"){showSubjectContent(title);return}
+ const user=auth.currentUser;if(!user){alert("Please login first.");return}
+ courseAccessMessage.textContent="";courseAccessMessage.classList.add("hidden");
+ try{
+  const doc=await db.collection("students").doc(user.uid).get();
+  if(!doc.exists||doc.data().courseApproved!==true){courseAccessMessage.textContent="Your course access is pending admin approval.";courseAccessMessage.classList.remove("hidden");return}
+  currentCourseSubject=subject;currentCourseSubjectName=title;currentCourseView="chapters";currentChapterId="";currentChapterName="";
+  subjectPage.classList.add("hidden");courseContentPage.classList.remove("hidden");await loadCourseChapters(subject);
+ }catch(error){console.error(error);courseAccessMessage.textContent="Unable to check course access. Please try again.";courseAccessMessage.classList.remove("hidden")}
 }
-
-// LOAD CHAPTERS FROM FIRESTORE
-
 async function loadCourseChapters(subject){
-    const list=document.getElementById("courseContentList");
-    const heading=document.getElementById("courseContentTitle");
-    const description=document.getElementById("courseContentDescription");
-    const message=document.getElementById("courseContentMessage");
-    const backButton=document.getElementById("courseBackButton");
-
-    currentCourseView="chapters";
-    currentChapterId="";
-    currentChapterName="";
-
-    heading.textContent=currentCourseSubjectName;
-    description.textContent="Select a chapter to continue.";
-    message.textContent="";
-    backButton.textContent="Back to Subjects";
-    list.innerHTML='<p class="content-status">Loading chapters...</p>';
-
-    try{
-        const snapshot=await db.collection("courseChapters")
-            .where("active","==",true)
-            .get();
-
-        const chapters=[];
-
-        snapshot.forEach(doc=>{
-            const data=doc.data();
-
-            if(data.subjectId===subject){
-                chapters.push({
-                    id:doc.id,
-                    name:data.name||"Untitled Chapter",
-                    order:Number(data.order)||0
-                });
-            }
-        });
-
-        chapters.sort((a,b)=>a.order-b.order);
-        list.innerHTML="";
-
-        if(chapters.length===0){
-            list.innerHTML='<p class="content-status">No chapters available yet.</p>';
-            return;
-        }
-
-        chapters.forEach(chapter=>{
-            const card=document.createElement("div");
-            card.className="content-item";
-
-            const button=document.createElement("button");
-            button.className="main-btn";
-            button.textContent=chapter.name;
-            button.addEventListener("click",()=>loadCourseTopics(chapter));
-
-            card.appendChild(button);
-            list.appendChild(card);
-        });
-
-    }catch(error){
-        console.error("Chapter loading error:",error);
-        list.innerHTML='<p class="content-status">Unable to load chapters. Please check Firestore Rules and try again.</p>';
-    }
+ currentCourseView="chapters";currentChapterId="";currentChapterName="";
+ courseContentTitle.textContent=currentCourseSubjectName;courseContentDescription.textContent="Select a chapter to continue.";
+ courseContentMessage.textContent="";courseBackButton.textContent="Back to Subjects";courseContentList.innerHTML='<p class="content-status">Loading chapters...</p>';
+ try{
+  const snap=await db.collection("courseChapters").where("active","==",true).get(),items=[];
+  snap.forEach(d=>{const x=d.data();if(x.subjectId===subject)items.push({id:d.id,name:x.name||"Untitled Chapter",order:Number(x.order)||0})});
+  items.sort((a,b)=>a.order-b.order);courseContentList.innerHTML="";
+  if(!items.length){courseContentList.innerHTML='<p class="content-status">No chapters available yet.</p>';return}
+  items.forEach(item=>{const card=document.createElement("div"),button=document.createElement("button");card.className="content-item";button.className="main-btn";button.textContent=item.name;button.onclick=()=>loadCourseTopics(item);card.appendChild(button);courseContentList.appendChild(card)})
+ }catch(error){console.error(error);courseContentList.innerHTML='<p class="content-status">Unable to load chapters. Please check Firestore Rules and try again.</p>'}
 }
-
-// LOAD TOPICS FROM FIRESTORE
-
 async function loadCourseTopics(chapter){
-    const list=document.getElementById("courseContentList");
-    const heading=document.getElementById("courseContentTitle");
-    const description=document.getElementById("courseContentDescription");
-    const message=document.getElementById("courseContentMessage");
-    const backButton=document.getElementById("courseBackButton");
-
-    currentCourseView="topics";
-    currentChapterId=chapter.id;
-    currentChapterName=chapter.name;
-
-    heading.textContent=chapter.name;
-    description.textContent="Choose a topic to start learning.";
-    message.textContent="";
-    backButton.textContent="Back to Chapters";
-    list.innerHTML='<p class="content-status">Loading topics...</p>';
-
-    try{
-        const snapshot=await db.collection("courseTopics")
-            .where("active","==",true)
-            .get();
-
-        const topics=[];
-
-        snapshot.forEach(doc=>{
-            const data=doc.data();
-
-            if(data.subjectId===currentCourseSubject &&
-               data.chapterId===chapter.id){
-                topics.push({
-                    id:doc.id,
-                    name:data.name||"Untitled Topic",
-                    order:Number(data.order)||0
-                });
-            }
-        });
-
-        topics.sort((a,b)=>a.order-b.order);
-        list.innerHTML="";
-
-        if(topics.length===0){
-            list.innerHTML='<p class="content-status">No topics available in this chapter yet.</p>';
-            return;
-        }
-
-        topics.forEach(topic=>{
-            const card=document.createElement("div");
-            card.className="content-item";
-
-            const button=document.createElement("button");
-            button.className="main-btn";
-            button.textContent=topic.name;
-            button.addEventListener("click",()=>openCourseTopic(topic));
-
-            card.appendChild(button);
-            list.appendChild(card);
-        });
-
-    }catch(error){
-        console.error("Topic loading error:",error);
-        list.innerHTML='<p class="content-status">Unable to load topics. Please check Firestore Rules and try again.</p>';
-    }
+ currentCourseView="topics";currentChapterId=chapter.id;currentChapterName=chapter.name;
+ courseContentTitle.textContent=chapter.name;courseContentDescription.textContent="Choose a topic to start learning.";
+ courseContentMessage.textContent="";courseBackButton.textContent="Back to Chapters";courseContentList.innerHTML='<p class="content-status">Loading topics...</p>';
+ try{
+  const snap=await db.collection("courseTopics").where("active","==",true).get(),items=[];
+  snap.forEach(d=>{const x=d.data();if(x.subjectId===currentCourseSubject&&x.chapterId===chapter.id)items.push({id:d.id,name:x.name||"Untitled Topic",order:Number(x.order)||0})});
+  items.sort((a,b)=>a.order-b.order);courseContentList.innerHTML="";
+  if(!items.length){courseContentList.innerHTML='<p class="content-status">No topics available in this chapter yet.</p>';return}
+  items.forEach(item=>{const card=document.createElement("div"),button=document.createElement("button");card.className="content-item";button.className="main-btn";button.textContent=item.name;button.onclick=()=>openCourseTopic(item);card.appendChild(button);courseContentList.appendChild(card)})
+ }catch(error){console.error(error);courseContentList.innerHTML='<p class="content-status">Unable to load topics. Please check Firestore Rules and try again.</p>'}
 }
-
-// LOAD QUESTIONS FROM FIRESTORE
-
 async function openCourseTopic(topic){
-    currentQuestions=[];
-    currentQuestionIndex=0;
-    correctCount=0;
-    incorrectCount=0;
-    answeredQuestions={};
-
-    currentCourseView="topic";
-
-    const list=document.getElementById("courseContentList");
-
-    document.getElementById("courseContentTitle").textContent=topic.name;
-    document.getElementById("courseContentDescription").textContent=
-        "Answer each question and check your result.";
-
-    document.getElementById("courseBackButton").textContent="Back to Topics";
-    list.innerHTML='<p class="content-status">Loading questions...</p>';
-
-    try{
-        const snapshot=await db.collection("courseQuestions")
-            .where("active","==",true)
-            .get();
-
-        snapshot.forEach(doc=>{
-            const data=doc.data();
-
-            if(
-                data.subjectId===currentCourseSubject &&
-                data.chapterId===currentChapterId &&
-                data.topicId===topic.id
-            ){
-                currentQuestions.push({
-                    id:doc.id,
-                    question:data.question||"",
-                    answers:Array.isArray(data.acceptedAnswers)?data.acceptedAnswers:[],
-                    explanation:data.explanation||"",
-                    order:Number(data.order)||0
-                });
-            }
-        });
-
-        currentQuestions.sort((a,b)=>a.order-b.order);
-
-        if(currentQuestions.length===0){
-            list.innerHTML='<p class="content-status">No questions available yet.</p>';
-            return;
-        }
-
-        showCurrentQuestion();
-
-    }catch(error){
-        console.error("Question loading error:",error);
-        list.innerHTML='<p class="content-status">Unable to load questions. Please check Firestore Rules and try again.</p>';
-    }
+ currentQuestions=[];currentQuestionIndex=0;correctCount=0;incorrectCount=0;answeredQuestions={};currentCourseView="topic";
+ courseContentTitle.textContent=topic.name;courseContentDescription.textContent="Answer each question and check your result.";
+ courseBackButton.textContent="Back to Topics";courseContentList.innerHTML='<p class="content-status">Loading questions...</p>';
+ try{
+  const snap=await db.collection("courseQuestions").where("active","==",true).get();
+  snap.forEach(d=>{const x=d.data();if(x.subjectId===currentCourseSubject&&x.chapterId===currentChapterId&&x.topicId===topic.id)currentQuestions.push({id:d.id,question:x.question||"",answers:Array.isArray(x.acceptedAnswers)?x.acceptedAnswers:[],explanation:x.explanation||"",order:Number(x.order)||0})});
+  currentQuestions.sort((a,b)=>a.order-b.order);
+  if(!currentQuestions.length){courseContentList.innerHTML='<p class="content-status">No questions available yet.</p>';return}
+  showCurrentQuestion();
+ }catch(error){console.error(error);courseContentList.innerHTML='<p class="content-status">Unable to load questions. Please check Firestore Rules and try again.</p>'}
 }
-
-// DISPLAY ONE QUESTION
-
 function showCurrentQuestion(){
-    const list=document.getElementById("courseContentList");
-    const q=currentQuestions[currentQuestionIndex];
-
-    if(!q)return;
-
-    list.innerHTML="";
-
-    const card=document.createElement("div");
-    card.className="question-card";
-
-    const counter=document.createElement("p");
-    counter.className="question-counter";
-    counter.textContent="Question "+(currentQuestionIndex+1)+" of "+currentQuestions.length;
-
-    const question=document.createElement("div");
-    question.className="question-text";
-    question.textContent=q.question;
-
-    const answer=document.createElement("input");
-    answer.type="text";
-    answer.id="studentAnswer";
-    answer.className="answer-input";
-    answer.placeholder="Write your answer here";
-    answer.autocomplete="off";
-
-    const checkButton=document.createElement("button");
-    checkButton.className="main-btn check-btn";
-    checkButton.textContent="Check Answer";
-    checkButton.onclick=checkCurrentAnswer;
-
-    const feedback=document.createElement("div");
-    feedback.id="answerFeedback";
-
-    const navigation=document.createElement("div");
-    navigation.className="question-navigation";
-
-    const previous=document.createElement("button");
-    previous.className="back-btn";
-    previous.textContent="Previous";
-    previous.disabled=currentQuestionIndex===0;
-    previous.onclick=()=>{
-        if(currentQuestionIndex>0){
-            currentQuestionIndex--;
-            showCurrentQuestion();
-        }
-    };
-
-    const next=document.createElement("button");
-    next.className="back-btn";
-    next.textContent=currentQuestionIndex===currentQuestions.length-1?"Finish":"Next";
-    next.onclick=()=>{
-        if(currentQuestionIndex<currentQuestions.length-1){
-            currentQuestionIndex++;
-            showCurrentQuestion();
-        }else{
-            showQuestionSummary();
-        }
-    };
-
-    navigation.append(previous,next);
-
-    const progress=document.createElement("p");
-    progress.className="progress-info";
-    progress.textContent="Correct: "+correctCount+" | Incorrect: "+incorrectCount;
-
-    card.append(counter,question,answer,checkButton,feedback,navigation,progress);
-    list.appendChild(card);
-
-    // Restore previously entered answer and feedback
-    const previousAnswer=answeredQuestions[q.id];
-
-    if(previousAnswer){
-        answer.value=previousAnswer.userAnswer;
-        displayAnswerFeedback(previousAnswer);
-    }
+ const q=currentQuestions[currentQuestionIndex];if(!q)return;courseContentList.innerHTML="";
+ const card=document.createElement("div");card.className="question-card";
+ const counter=document.createElement("p");counter.className="question-counter";counter.textContent=`Question ${currentQuestionIndex+1} of ${currentQuestions.length}`;
+ const question=document.createElement("div");question.className="question-text";question.textContent=q.question;
+ const input=document.createElement("input");input.type="text";input.id="studentAnswer";input.className="answer-input";input.placeholder="Write your answer here";input.autocomplete="off";
+ const check=document.createElement("button");check.className="main-btn check-btn";check.textContent="Check Answer";check.onclick=checkCurrentAnswer;
+ const feedback=document.createElement("div");feedback.id="answerFeedback";
+ const nav=document.createElement("div");nav.className="question-navigation";
+ const prev=document.createElement("button");prev.className="back-btn";prev.textContent="Previous";prev.disabled=currentQuestionIndex===0;prev.onclick=()=>{if(currentQuestionIndex>0){currentQuestionIndex--;showCurrentQuestion()}};
+ const next=document.createElement("button");next.className="back-btn";next.textContent=currentQuestionIndex===currentQuestions.length-1?"Finish":"Next";next.onclick=()=>{if(currentQuestionIndex<currentQuestions.length-1){currentQuestionIndex++;showCurrentQuestion()}else showQuestionSummary()};
+ nav.append(prev,next);
+ const progress=document.createElement("p");progress.className="progress-info";progress.textContent=`Correct: ${correctCount} | Incorrect: ${incorrectCount}`;
+ card.append(counter,question,input,check,feedback,nav,progress);courseContentList.appendChild(card);
+ const saved=answeredQuestions[q.id];if(saved){input.value=saved.userAnswer;displayAnswerFeedback(saved)}
 }
 
-// CHECK ANSWER
-
+/* Accepts case/space differences and treats 20 and 20% as equivalent.
+   It does not attempt advanced algebraic or fraction equivalence. */
+function normalizeAnswer(value){
+ return String(value??"").normalize("NFKC").toLowerCase().replace(/\s+/g,"").replace(/%/g,"").trim();
+}
 function checkCurrentAnswer(){
-    const q=currentQuestions[currentQuestionIndex];
-    const input=document.getElementById("studentAnswer");
-    const feedback=document.getElementById("answerFeedback");
-
-    const userAnswer=input.value.trim().toLowerCase().replace(/\s+/g,"");
-
-    if(!userAnswer){
-        feedback.className="answer-feedback answer-wrong";
-        feedback.textContent="Please write your answer first.";
-        return;
-    }
-
-    const correct=q.answers.some(answer=>
-        String(answer).trim().toLowerCase().replace(/\s+/g,"")===userAnswer
-    );
-
-    const previous=answeredQuestions[q.id];
-
-    if(previous){
-        if(previous.correct)correctCount--;
-        else incorrectCount--;
-    }
-
-    const result={
-        userAnswer:input.value.trim(),
-        correct:correct
-    };
-
-    answeredQuestions[q.id]=result;
-
-    if(correct)correctCount++;
-    else incorrectCount++;
-
-    displayAnswerFeedback({
-        ...result,
-        answers:q.answers,
-        explanation:q.explanation
-    });
-
-    const progress=document.querySelector(".progress-info");
-    if(progress){
-        progress.textContent="Correct: "+correctCount+" | Incorrect: "+incorrectCount;
-    }
+ const q=currentQuestions[currentQuestionIndex],input=document.getElementById("studentAnswer"),feedback=document.getElementById("answerFeedback");
+ const userAnswer=normalizeAnswer(input.value);
+ if(!userAnswer){feedback.className="answer-feedback answer-wrong";feedback.textContent="Please write your answer first.";return}
+ const correct=q.answers.some(answer=>normalizeAnswer(answer)===userAnswer),previous=answeredQuestions[q.id];
+ if(previous){if(previous.correct)correctCount--;else incorrectCount--}
+ const result={userAnswer:input.value.trim(),correct,answers:q.answers,explanation:q.explanation};
+ answeredQuestions[q.id]=result;if(correct)correctCount++;else incorrectCount++;
+ displayAnswerFeedback(result);
+ const progress=document.querySelector(".progress-info");if(progress)progress.textContent=`Correct: ${correctCount} | Incorrect: ${incorrectCount}`;
 }
-
-// SHOW FEEDBACK
-
 function displayAnswerFeedback(result){
-    const feedback=document.getElementById("answerFeedback");
-    if(!feedback)return;
-
-    feedback.innerHTML="";
-    feedback.className="answer-feedback "+(result.correct?"answer-correct":"answer-wrong");
-
-    const status=document.createElement("strong");
-    status.textContent=result.correct?"Correct Answer!":"Incorrect Answer.";
-
-    const answer=document.createElement("p");
-    answer.style.marginTop="10px";
-    answer.textContent="Accepted answer: "+(result.answers||currentQuestions[currentQuestionIndex].answers).join(" / ");
-
-    const explanation=document.createElement("p");
-    explanation.className="answer-explanation";
-    explanation.textContent="Explanation: "+(result.explanation||currentQuestions[currentQuestionIndex].explanation);
-
-    feedback.append(status,answer,explanation);
+ const feedback=document.getElementById("answerFeedback");if(!feedback)return;
+ feedback.innerHTML="";feedback.className="answer-feedback "+(result.correct?"answer-correct":"answer-wrong");
+ const status=document.createElement("strong");status.textContent=result.correct?"Correct Answer!":"Incorrect Answer.";
+ const answer=document.createElement("p");answer.style.marginTop="10px";
+ answer.textContent="Accepted answer: "+(result.answers||currentQuestions[currentQuestionIndex].answers).join(" / ");
+ const explanation=document.createElement("p");explanation.className="answer-explanation";
+ explanation.textContent="Explanation: "+(result.explanation??currentQuestions[currentQuestionIndex].explanation);
+ feedback.append(status,answer,explanation);
 }
-
-// FINISH TOPIC
-
 function showQuestionSummary(){
-    const list=document.getElementById("courseContentList");
-    const total=correctCount+incorrectCount;
-
-    list.innerHTML="";
-
-    const card=document.createElement("div");
-    card.className="score-card";
-
-    const heading=document.createElement("h3");
-    heading.textContent="Topic Completed!";
-
-    const totalText=document.createElement("p");
-    totalText.textContent="Questions attempted: "+total+" / "+currentQuestions.length;
-
-    const correctText=document.createElement("p");
-    correctText.textContent="Correct answers: "+correctCount;
-
-    const incorrectText=document.createElement("p");
-    incorrectText.textContent="Incorrect answers: "+incorrectCount;
-
-    const percentage=document.createElement("p");
-    percentage.textContent="Accuracy: "+(total?Math.round(correctCount/total*100):0)+"%";
-
-    const retry=document.createElement("button");
-    retry.className="main-btn";
-    retry.style.marginTop="18px";
-    retry.textContent="Retry Topic";
-    retry.onclick=()=>{
-        currentQuestionIndex=0;
-        correctCount=0;
-        incorrectCount=0;
-        answeredQuestions={};
-        showCurrentQuestion();
-    };
-
-    card.append(heading,totalText,correctText,incorrectText,percentage,retry);
-    list.appendChild(card);
+ const total=correctCount+incorrectCount;courseContentList.innerHTML="";
+ const card=document.createElement("div");card.className="score-card";
+ const heading=document.createElement("h3");heading.textContent="Topic Completed!";
+ const attempted=document.createElement("p");attempted.textContent=`Questions attempted: ${total} / ${currentQuestions.length}`;
+ const correct=document.createElement("p");correct.textContent="Correct answers: "+correctCount;
+ const incorrect=document.createElement("p");incorrect.textContent="Incorrect answers: "+incorrectCount;
+ const accuracy=document.createElement("p");accuracy.textContent="Accuracy: "+(total?Math.round(correctCount/total*100):0)+"%";
+ const retry=document.createElement("button");retry.className="main-btn";retry.style.marginTop="18px";retry.textContent="Retry Topic";
+ retry.onclick=()=>{currentQuestionIndex=0;correctCount=0;incorrectCount=0;answeredQuestions={};showCurrentQuestion()};
+ card.append(heading,attempted,correct,incorrect,accuracy,retry);courseContentList.appendChild(card);
 }
-
-// COURSE BACK BUTTON
-
 function courseGoBack(){
-    if(currentCourseView==="topic"){
-        loadCourseTopics({
-            id:currentChapterId,
-            name:currentChapterName
-        });
-        return;
-    }
-
-    if(currentCourseView==="topics"){
-        loadCourseChapters(currentCourseSubject);
-        return;
-    }
-
-    courseContentPage.classList.add("hidden");
-    subjectPage.classList.remove("hidden");
+ if(currentCourseView==="topic"){loadCourseTopics({id:currentChapterId,name:currentChapterName});return}
+ if(currentCourseView==="topics"){loadCourseChapters(currentCourseSubject);return}
+ courseContentPage.classList.add("hidden");subjectPage.classList.remove("hidden");
 }
-
-// DEMO SUBJECT CONTENT
-
 function showSubjectContent(title){
-    document.getElementById("subjectContentTitle").textContent=title;
-
-    document.getElementById("subjectContentDescription").textContent=
-        "Demo lessons for "+title+" will be added here later.";
-
-    subjectPage.classList.add("hidden");
-    subjectContentPage.classList.remove("hidden");
+ subjectContentTitle.textContent=title;subjectContentDescription.textContent="Demo lessons for "+title+" will be added here later.";
+ subjectPage.classList.add("hidden");subjectContentPage.classList.remove("hidden");
 }
-
-function backToSubjects(){
-    subjectContentPage.classList.add("hidden");
-    subjectPage.classList.remove("hidden");
-}
-
-function backToDashboard(){
-    subjectPage.classList.add("hidden");
-    subjectContentPage.classList.add("hidden");
-    courseContentPage.classList.add("hidden");
-    dashboard.classList.remove("hidden");
-}
-
-// LOGOUT
-
-async function logout(){
-    try{
-        await auth.signOut();
-    }catch(error){
-        alert(getErrorMessage(error));
-    }
-}
-
+function backToSubjects(){subjectContentPage.classList.add("hidden");subjectPage.classList.remove("hidden")}
+function backToDashboard(){subjectPage.classList.add("hidden");subjectContentPage.classList.add("hidden");courseContentPage.classList.add("hidden");dashboard.classList.remove("hidden")}
+async function logout(){try{await auth.signOut()}catch(error){alert(getErrorMessage(error))}}
 </script>
 </body>
 </html>
