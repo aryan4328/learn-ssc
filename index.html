@@ -221,7 +221,7 @@ async function openCourseTopic(topic){
  courseBackButton.textContent="Back to Topics";courseContentList.innerHTML='<p class="content-status">Loading questions...</p>';
  try{
   const snap=await db.collection("courseQuestions").where("active","==",true).get();
-  snap.forEach(d=>{const x=d.data();if(x.subjectId===currentCourseSubject&&x.chapterId===currentChapterId&&x.topicId===topic.id)currentQuestions.push({id:d.id,question:x.question||"",answers:Array.isArray(x.acceptedAnswers)?x.acceptedAnswers:[],explanation:x.explanation||"",order:Number(x.order)||0})});
+  snap.forEach(d=>{const x=d.data();if(x.subjectId===currentCourseSubject&&x.chapterId===currentChapterId&&x.topicId===topic.id)currentQuestions.push({id:d.id,question:x.question||"",answer:typeof x.answer==="string"?x.answer:"",explanation:x.explanation||"",order:Number(x.order)||0})});
   currentQuestions.sort((a,b)=>a.order-b.order);
   if(!currentQuestions.length){courseContentList.innerHTML='<p class="content-status">No questions available yet.</p>';return}
   showCurrentQuestion();
@@ -244,18 +244,18 @@ function showCurrentQuestion(){
  const saved=answeredQuestions[q.id];if(saved){input.value=saved.userAnswer;displayAnswerFeedback(saved)}
 }
 
-/* Accepts case/space differences and treats 20 and 20% as equivalent.
-   It does not attempt advanced algebraic or fraction equivalence. */
+/* Compare final-answer strings only.
+   Case and extra spaces are ignored; symbols such as % remain significant. */
 function normalizeAnswer(value){
- return String(value??"").normalize("NFKC").toLowerCase().replace(/\s+/g,"").replace(/%/g,"").trim();
+ return String(value??"").trim().toLowerCase().replace(/\s+/g," ");
 }
 function checkCurrentAnswer(){
  const q=currentQuestions[currentQuestionIndex],input=document.getElementById("studentAnswer"),feedback=document.getElementById("answerFeedback");
  const userAnswer=normalizeAnswer(input.value);
  if(!userAnswer){feedback.className="answer-feedback answer-wrong";feedback.textContent="Please write your answer first.";return}
- const correct=q.answers.some(answer=>normalizeAnswer(answer)===userAnswer),previous=answeredQuestions[q.id];
+ const correct=normalizeAnswer(userAnswer)===normalizeAnswer(q.answer),previous=answeredQuestions[q.id];
  if(previous){if(previous.correct)correctCount--;else incorrectCount--}
- const result={userAnswer:input.value.trim(),correct,answers:q.answers,explanation:q.explanation};
+ const result={userAnswer:input.value.trim(),correct,answer:q.answer,explanation:q.explanation};
  answeredQuestions[q.id]=result;if(correct)correctCount++;else incorrectCount++;
  displayAnswerFeedback(result);
  const progress=document.querySelector(".progress-info");if(progress)progress.textContent=`Correct: ${correctCount} | Incorrect: ${incorrectCount}`;
@@ -265,7 +265,7 @@ function displayAnswerFeedback(result){
  feedback.innerHTML="";feedback.className="answer-feedback "+(result.correct?"answer-correct":"answer-wrong");
  const status=document.createElement("strong");status.textContent=result.correct?"Correct Answer!":"Incorrect Answer.";
  const answer=document.createElement("p");answer.style.marginTop="10px";
- answer.textContent="Accepted answer: "+(result.answers||currentQuestions[currentQuestionIndex].answers).join(" / ");
+ answer.textContent="Correct answer: "+(result.answer??currentQuestions[currentQuestionIndex].answer);
  const explanation=document.createElement("p");explanation.className="answer-explanation";
  explanation.textContent="Explanation: "+(result.explanation??currentQuestions[currentQuestionIndex].explanation);
  feedback.append(status,answer,explanation);
