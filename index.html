@@ -26,11 +26,25 @@ h2{color:var(--green);margin:0 0 20px;font-size:23px}
 .message{text-align:center;font-size:13px;margin-top:14px;color:var(--green);line-height:1.5}.message.error{color:#b42318}
 .dashboard{min-height:100vh}.header{background:var(--green);color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
 .header h1{font-size:23px}.logout-btn{background:transparent;border:1px solid var(--gold);color:white;padding:9px 16px;border-radius:7px}
-.welcome{text-align:center;padding:40px 15px 25px}.welcome h2{font-size:27px;margin-bottom:8px}.welcome p{color:#777;font-size:14px}
+.welcome{text-align:center;padding:34px 15px 22px}
+.welcome-panel{max-width:850px;margin:0 auto;background:linear-gradient(135deg,#183D35,#245448);color:#fff;border-radius:18px;padding:30px 22px;box-shadow:0 8px 24px #183d351c}
+.welcome-kicker{display:inline-block;color:#f1d99e;border:1px solid #c5a45d80;border-radius:30px;padding:6px 12px;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+.welcome-panel h2{color:#fff;font-size:29px;margin:0 0 10px;line-height:1.25}
+.welcome-panel .welcome-copy{color:#f2f1e9;font-size:15px;line-height:1.6;max-width:620px;margin:0 auto}
+.welcome-name{color:#f1d99e}
+.welcome-points{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:20px}
+.welcome-points span{font-size:12px;color:#fff;background:#ffffff16;border:1px solid #ffffff35;border-radius:30px;padding:8px 12px}
+.welcome-prompt{max-width:850px;margin:14px auto 0;background:#fff;border:1px solid #e9e3d6;border-radius:12px;padding:13px 16px;color:#52615b;font-size:13px;line-height:1.5}
+.welcome-prompt strong{color:var(--green)}
+@media(max-width:600px){.welcome{padding:22px 12px 15px}.welcome-panel{padding:25px 16px;border-radius:14px}.welcome-panel h2{font-size:24px}.welcome-panel .welcome-copy{font-size:14px}.welcome-points{gap:7px}.welcome-points span{font-size:11px;padding:7px 10px}}
 .options{width:90%;max-width:850px;margin:10px auto 40px;display:grid;grid-template-columns:1fr;gap:18px}
 .option-card{background:white;border-radius:13px;padding:25px;border:1px solid #e9e3d6;box-shadow:0 5px 18px #183d350d}
 .option-card h3{color:var(--green);font-size:20px;margin:0 0 12px}.price{color:var(--gold);font-size:27px;font-weight:bold;margin-bottom:17px}
 .option-card .main-btn{max-width:180px}.notice-card{min-height:110px}
+.notice-item{background:#F7F3E9;border:1px solid #e5dfd2;border-radius:9px;padding:14px;margin-top:12px}
+.notice-item h4{color:#183D35;margin:0 0 8px;font-size:16px}
+.notice-item p{margin:0;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.notice-date{color:#777;font-size:12px;margin-top:10px}
 .page-section{width:90%;max-width:850px;margin:20px auto;background:white;padding:25px;border-radius:12px}
 .page-section>p{line-height:1.6}.subject-options{width:100%;max-width:100%;margin:22px auto 10px}
 .back-btn{background:var(--green);color:white;padding:10px 18px;border-radius:7px;margin-top:20px}
@@ -75,11 +89,23 @@ h2{color:var(--green);margin:0 0 20px;font-size:23px}
 <p class="message" id="authMessage"></p></div></section>
 
 <section class="dashboard hidden" id="dashboard"><header class="header"><h1>SSC LEARN</h1><button class="logout-btn" onclick="logout()">Logout</button></header>
-<div class="welcome"><h2>Welcome, <span id="studentName">Student</span></h2><p>Choose an option to continue</p></div>
+<div class="welcome">
+<div class="welcome-panel">
+  <div class="welcome-kicker">Your learning space</div>
+  <h2>Welcome, <span id="studentName" class="welcome-name">Student</span></h2>
+  <p class="welcome-copy">Learn what you want, whenever you want. Your next step can start right here — at your pace, on your time.</p>
+  <div class="welcome-points">
+    <span>Learn at your pace</span>
+    <span>Practice topic by topic</span>
+    <span>Study anytime</span>
+  </div>
+</div>
+<div class="welcome-prompt"><strong>No pressure. No perfect time needed.</strong> Start with one topic, solve one question, and keep moving forward.</div>
+</div>
 <div class="options">
 <div class="option-card"><h3>Smiling Buddha Course</h3><div class="price">₹49</div><button class="main-btn" id="courseActionButton" onclick="handleCourseButton()">Loading...</button><p class="message" id="courseCardStatus"></p></div>
 <div class="option-card"><h3>Demo</h3><button class="main-btn" onclick="openDemo()">Open Demo</button></div>
-<div class="option-card notice-card"><h3>Notice</h3><div id="noticeContent"></div></div>
+<div class="option-card notice-card"><h3>Notice</h3><div id="noticeContent"><p class="content-status">Loading announcements...</p></div></div>
 </div></section>
 
 <section class="page-section hidden" id="paymentPage"><h2>Smiling Buddha Course Payment</h2><p class="payment-instructions">Scan this QR code using any UPI app and pay <strong>₹49</strong>.<br>After payment, enter the UTR / transaction reference number below.</p><img class="payment-qr" src="payment-qr%20.png" alt="UPI Payment QR Code"><div class="field"><label for="utrInput">UTR / Transaction Reference Number</label><input type="text" id="utrInput" maxlength="30" placeholder="Enter UTR number" autocomplete="off"></div><button class="main-btn" id="submitPaymentButton" onclick="submitPayment()">Submit Payment</button><p class="message" id="paymentMessage"></p><button class="back-btn" onclick="backToDashboard()">Back to Dashboard</button></section>
@@ -167,12 +193,38 @@ async function forgotPassword(){
  try{await auth.sendPasswordResetEmail(email);showMessage("Password reset email sent. Check your inbox.")}
  catch(error){showMessage(getErrorMessage(error),true)}
 }
+
+async function loadAnnouncements(){
+ const box=document.getElementById("noticeContent");
+ if(!auth.currentUser){box.innerHTML='<p class="content-status">Please login to view announcements.</p>';return}
+ box.innerHTML='<p class="content-status">Loading announcements...</p>';
+ try{
+  const snapshot=await db.collection("announcements").where("active","==",true).get();
+  const notices=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));
+  notices.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+  box.innerHTML="";
+  if(!notices.length){box.innerHTML='<p class="content-status">No announcements available.</p>';return}
+  notices.forEach(notice=>{
+   const item=document.createElement("div");item.className="notice-item";
+   const title=document.createElement("h4");title.textContent=notice.title||"Announcement";
+   const message=document.createElement("p");message.textContent=notice.message||"";
+   const date=document.createElement("div");date.className="notice-date";
+   date.textContent=notice.createdAt?.toDate?notice.createdAt.toDate().toLocaleString():"Recently published";
+   item.append(title,message,date);box.appendChild(item);
+  });
+ }catch(error){
+  console.error("Announcement error:",error);
+  box.innerHTML='<p class="content-status">Unable to load announcements. Please try again.</p>';
+ }
+}
+
 auth.onAuthStateChanged(user=>{
  if(user){
   studentName.textContent=user.displayName||(user.email?user.email.split("@")[0]:"Student");
   authPage.classList.add("hidden");dashboard.classList.remove("hidden");
   subjectPage.classList.add("hidden");subjectContentPage.classList.add("hidden");courseContentPage.classList.add("hidden");paymentPage.classList.add("hidden");
   refreshCourseCard();
+  loadAnnouncements();
  }else{
   dashboard.classList.add("hidden");subjectPage.classList.add("hidden");subjectContentPage.classList.add("hidden");courseContentPage.classList.add("hidden");paymentPage.classList.add("hidden");authPage.classList.remove("hidden");
   courseApprovalState=false;pendingPayment=false;
@@ -339,7 +391,10 @@ function showSubjectContent(title){
  subjectPage.classList.add("hidden");subjectContentPage.classList.remove("hidden");
 }
 function backToSubjects(){subjectContentPage.classList.add("hidden");subjectPage.classList.remove("hidden")}
-function backToDashboard(){subjectPage.classList.add("hidden");subjectContentPage.classList.add("hidden");courseContentPage.classList.add("hidden");paymentPage.classList.add("hidden");dashboard.classList.remove("hidden");refreshCourseCard()}
+function backToDashboard(){
+ subjectPage.classList.add("hidden");subjectContentPage.classList.add("hidden");courseContentPage.classList.add("hidden");paymentPage.classList.add("hidden");dashboard.classList.remove("hidden");
+ refreshCourseCard();loadAnnouncements();
+}
 async function logout(){try{await auth.signOut()}catch(error){alert(getErrorMessage(error))}}
 </script>
 </body>
