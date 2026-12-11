@@ -1,109 +1,1248 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="theme-color" content="#F7F3E9">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#F7F3E9">
 <title>SSC LEARN</title>
 <style>
 :root{--ivory:#F7F3E9;--green:#183D35;--gold:#C5A45D;--charcoal:#292D2B}
-*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:var(--ivory);color:var(--charcoal);min-height:100vh}button{cursor:pointer;border:0}.hidden{display:none!important}
-.auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}.auth-card{background:#fff;width:100%;max-width:410px;padding:35px 28px;border-radius:16px;box-shadow:0 8px 30px #183d3514}
-.brand{text-align:center;color:var(--green);font-size:29px;font-weight:bold;letter-spacing:1px}.tagline{text-align:center;color:#777;font-size:13px;margin:8px 0 28px}
-.tabs{display:flex;border-bottom:1px solid #e5e1d8;margin-bottom:25px}.tab{flex:1;background:transparent;padding:12px;color:#777;font-size:15px}.tab.active{color:var(--green);font-weight:bold;border-bottom:3px solid var(--gold)}
-h2{color:var(--green);margin:0 0 20px;font-size:23px}.field{margin-bottom:16px}.field label{display:block;margin-bottom:7px;font-size:14px;font-weight:bold}.field input{width:100%;padding:13px;border:1px solid #dedbd2;border-radius:8px;font-size:15px}
-.forgot{text-align:right;margin:-5px 0 18px}.forgot button,.switch-text button{background:none;color:var(--green);font-weight:bold}
-.main-btn{width:100%;background:var(--green);color:white;padding:14px;border-radius:8px;font-size:16px;font-weight:bold}.main-btn:disabled{opacity:.5}
-.switch-text{text-align:center;margin-top:20px;font-size:14px}.message{text-align:center;font-size:13px;margin-top:14px;color:var(--green);line-height:1.5}.message.error{color:#b42318}
-.dashboard{min-height:100vh}.header{background:var(--green);color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}.header h1{font-size:23px}.logout-btn{background:transparent;border:1px solid var(--gold);color:white;padding:9px 16px;border-radius:7px}
-.welcome{text-align:center;padding:34px 15px 22px}.welcome-panel{max-width:850px;margin:0 auto;background:linear-gradient(135deg,#183D35,#245448);color:#fff;border-radius:18px;padding:30px 22px;box-shadow:0 8px 24px #183d351c}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:var(--ivory);color:var(--charcoal);min-height:100vh}
+button{cursor:pointer;border:0}
+.hidden{display:none!important}
+.auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.auth-card{background:#fff;width:100%;max-width:410px;padding:35px 28px;border-radius:16px;box-shadow:0 8px 30px #183d3514}
+.brand{text-align:center;color:var(--green);font-size:29px;font-weight:bold;letter-spacing:1px}
+.tagline{text-align:center;color:#777;font-size:13px;margin:8px 0 28px}
+.tabs{display:flex;border-bottom:1px solid #e5e1d8;margin-bottom:25px}
+.tab{flex:1;background:transparent;padding:12px;color:#777;font-size:15px}
+.tab.active{color:var(--green);font-weight:bold;border-bottom:3px solid var(--gold)}
+h2{color:var(--green);margin:0 0 20px;font-size:23px}
+.field{margin-bottom:16px}
+.field label{display:block;margin-bottom:7px;font-size:14px;font-weight:bold}
+.field input{width:100%;padding:13px;border:1px solid #dedbd2;border-radius:8px;font-size:15px}
+.forgot{text-align:right;margin:-5px 0 18px}
+.forgot button,.switch-text button{background:none;color:var(--green);font-weight:bold}
+.main-btn{width:100%;background:var(--green);color:white;padding:14px;border-radius:8px;font-size:16px;font-weight:bold}
+.main-btn:disabled{opacity:.5}
+.switch-text{text-align:center;margin-top:20px;font-size:14px}
+.message{text-align:center;font-size:13px;margin-top:14px;color:var(--green);line-height:1.5}
+.message.error{color:#b42318}
+.dashboard{min-height:100vh}
+.header{background:var(--green);color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
+.header h1{font-size:23px}
+.logout-btn{background:transparent;border:1px solid var(--gold);color:white;padding:9px 16px;border-radius:7px}
+.welcome{text-align:center;padding:34px 15px 22px}
+.welcome-panel{max-width:850px;margin:0 auto;background:linear-gradient(135deg,#183D35,#245448);color:#fff;border-radius:18px;padding:30px 22px;box-shadow:0 8px 24px #183d351c}
 .welcome-kicker{display:inline-block;color:#f1d99e;border:1px solid #c5a45d80;border-radius:30px;padding:6px 12px;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
-.welcome-panel h2{color:#fff;font-size:29px;margin:0 0 10px;line-height:1.25}.welcome-copy{color:#f2f1e9;font-size:15px;line-height:1.6;max-width:620px;margin:0 auto}
-.welcome-name{color:#f1d99e}.welcome-points{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:20px}.welcome-points span{font-size:12px;color:#fff;background:#ffffff16;border:1px solid #ffffff35;border-radius:30px;padding:8px 12px}
-.welcome-prompt{max-width:850px;margin:14px auto 0;background:#fff;border:1px solid #e9e3d6;border-radius:12px;padding:13px 16px;color:#52615b;font-size:13px;line-height:1.5}.welcome-prompt strong{color:var(--green)}
-@media(max-width:600px){.welcome{padding:22px 12px 15px}.welcome-panel{padding:25px 16px;border-radius:14px}.welcome-panel h2{font-size:24px}.welcome-copy{font-size:14px}.welcome-points{gap:7px}.welcome-points span{font-size:11px;padding:7px 10px}}
-.options{width:90%;max-width:850px;margin:10px auto 40px;display:grid;grid-template-columns:1fr;gap:18px}.option-card{background:white;border-radius:13px;padding:25px;border:1px solid #e9e3d6;box-shadow:0 5px 18px #183d350d}
-.option-card h3{color:var(--green);font-size:20px;margin:0 0 12px}.price{color:var(--gold);font-size:27px;font-weight:bold;margin-bottom:17px}.option-card .main-btn{max-width:180px}.notice-card{min-height:110px}
-.notice-item{background:#F7F3E9;border:1px solid #e5dfd2;border-radius:9px;padding:14px;margin-top:12px}.notice-item h4{color:#183D35;margin:0 0 8px;font-size:16px}.notice-item p{margin:0;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.notice-date{color:#777;font-size:12px;margin-top:10px}
-.page-section{width:90%;max-width:850px;margin:20px auto;background:white;padding:25px;border-radius:12px}.page-section>p{line-height:1.6}
-.subject-options{width:100%;max-width:100%;margin:22px auto 10px}.back-btn{background:var(--green);color:white;padding:10px 18px;border-radius:7px;margin-top:20px}
-.content-list{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}.content-item{background:#fff;border:1px solid #e9e3d6;border-radius:10px;padding:16px}
-.content-status{color:#777;text-align:center;padding:20px;font-size:14px}.question-card{background:#fff;border:1px solid #e9e3d6;border-radius:12px;padding:20px;margin-top:20px}
-.question-counter{color:#777;font-size:13px;margin-bottom:15px}.question-text{font-size:18px;line-height:1.6;color:var(--green);font-weight:bold;margin-bottom:20px}
-.answer-input{width:100%;padding:14px;border:1px solid #dedbd2;border-radius:8px;font-size:16px}.check-btn{margin-top:14px}.answer-feedback{margin-top:18px;padding:15px;border-radius:9px;line-height:1.6;overflow-wrap:anywhere}
-.answer-correct{background:#eaf5ed;color:#17652c;border:1px solid #b9ddc1}.answer-wrong{background:#fff0ed;color:#a52b20;border:1px solid #efc2ba}.answer-explanation{margin-top:12px;padding-top:12px;border-top:1px solid #ddd}
-.question-navigation{display:flex;gap:10px;margin-top:20px}.question-navigation button{flex:1;margin-top:0}.question-navigation button:disabled{opacity:.45;cursor:not-allowed}
-.progress-info{margin-top:15px;color:#777;font-size:13px;text-align:center}.score-card{background:var(--ivory);border:1px solid #e9e3d6;padding:18px;border-radius:10px;text-align:center;margin-top:20px}
-.score-card h3{color:var(--green);margin-bottom:10px}.score-card p{margin:7px 0}.payment-qr{display:block;width:220px;max-width:100%;height:auto;margin:18px auto;border:1px solid #e9e3d6;border-radius:10px;padding:8px;background:#fff}
-.payment-instructions{text-align:center;line-height:1.6}.payment-status{padding:12px;border-radius:8px;background:#f5f1e7;color:var(--green);margin:14px 0;text-align:center;line-height:1.5}
-.course-card{background:#fff;border:1px solid #e9e3d6;border-radius:12px;padding:20px}.course-card h3{color:var(--green);margin:0 0 10px}.course-card p{line-height:1.5}.course-card .price{margin:10px 0}.course-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.welcome-panel h2{color:#fff;font-size:29px;margin:0 0 10px;line-height:1.25}
+.welcome-copy{color:#f2f1e9;font-size:15px;line-height:1.6;max-width:620px;margin:0 auto}
+.welcome-name{color:#f1d99e}
+.welcome-points{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:20px}
+.welcome-points span{font-size:12px;color:#fff;background:#ffffff16;border:1px solid #ffffff35;border-radius:30px;padding:8px 12px}
+.welcome-prompt{max-width:850px;margin:14px auto 0;background:#fff;border:1px solid #e9e3d6;border-radius:12px;padding:13px 16px;color:#52615b;font-size:13px;line-height:1.5}
+.welcome-prompt strong{color:var(--green)}
+@media(max-width:600px){
+.welcome{padding:22px 12px 15px}
+.welcome-panel{padding:25px 16px;border-radius:14px}
+.welcome-panel h2{font-size:24px}
+.welcome-copy{font-size:14px}
+.welcome-points{gap:7px}
+.welcome-points span{font-size:11px;padding:7px 10px}
+}
+.options{width:90%;max-width:850px;margin:10px auto 40px;display:grid;grid-template-columns:1fr;gap:18px}
+.option-card{background:white;border-radius:13px;padding:25px;border:1px solid #e9e3d6;box-shadow:0 5px 18px #183d350d}
+.option-card h3{color:var(--green);font-size:20px;margin:0 0 12px}
+.price{color:var(--gold);font-size:27px;font-weight:bold;margin-bottom:17px}
+.option-card .main-btn{max-width:180px}
+.notice-card{min-height:110px}
+.notice-item{background:#F7F3E9;border:1px solid #e5dfd2;border-radius:9px;padding:14px;margin-top:12px}
+.notice-item h4{color:#183D35;margin:0 0 8px;font-size:16px}
+.notice-item p{margin:0;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.notice-date{color:#777;font-size:12px;margin-top:10px}
+.page-section{width:90%;max-width:850px;margin:20px auto;background:white;padding:25px;border-radius:12px}
+.page-section>p{line-height:1.6}
+.subject-options{width:100%;max-width:100%;margin:22px auto 10px}
+.back-btn{background:var(--green);color:white;padding:10px 18px;border-radius:7px;margin-top:20px}
+.content-list{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}
+.content-item{background:#fff;border:1px solid #e9e3d6;border-radius:10px;padding:16px}
+.content-status{color:#777;text-align:center;padding:20px;font-size:14px}
+.question-card{background:#fff;border:1px solid #e9e3d6;border-radius:12px;padding:20px;margin-top:20px}
+.question-counter{color:#777;font-size:13px;margin-bottom:15px}
+.question-text{font-size:18px;line-height:1.6;color:var(--green);font-weight:bold;margin-bottom:20px}
+.answer-input{width:100%;padding:14px;border:1px solid #dedbd2;border-radius:8px;font-size:16px}
+.check-btn{margin-top:14px}
+.answer-feedback{margin-top:18px;padding:15px;border-radius:9px;line-height:1.6;overflow-wrap:anywhere}
+.answer-correct{background:#eaf5ed;color:#17652c;border:1px solid #b9ddc1}
+.answer-wrong{background:#fff0ed;color:#a52b20;border:1px solid #efc2ba}
+.answer-explanation{margin-top:12px;padding-top:12px;border-top:1px solid #ddd}
+.question-navigation{display:flex;gap:10px;margin-top:20px}
+.question-navigation button{flex:1;margin-top:0}
+.question-navigation button:disabled{opacity:.45;cursor:not-allowed}
+.progress-info{margin-top:15px;color:#777;font-size:13px;text-align:center}
+.score-card{background:var(--ivory);border:1px solid #e9e3d6;padding:18px;border-radius:10px;text-align:center;margin-top:20px}
+.score-card h3{color:var(--green);margin-bottom:10px}
+.score-card p{margin:7px 0}
+.payment-qr{display:block;width:220px;max-width:100%;height:auto;margin:18px auto;border:1px solid #e9e3d6;border-radius:10px;padding:8px;background:#fff}
+.payment-instructions{text-align:center;line-height:1.6}
+.course-card{background:#fff;border:1px solid #e9e3d6;border-radius:12px;padding:20px}
+.course-card h3{color:var(--green);margin:0 0 10px}
+.course-card p{line-height:1.5}
+.course-card .price{margin:10px 0}
+.course-grid{display:grid;grid-template-columns:1fr;gap:14px}
 @media(min-width:700px){.options,.content-list,.course-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-<section class="auth-page" id="authPage"><div class="auth-card"><div class="brand">SSC LEARN</div><p class="tagline">Your learning journey starts here</p>
-<div class="tabs"><button class="tab active" id="loginTab" onclick="showForm('login')">Login</button><button class="tab" id="registerTab" onclick="showForm('register')">Register</button></div>
-<form id="loginForm"><h2>Welcome Back</h2><div class="field"><label>Email Address</label><input type="email" id="loginEmail" required placeholder="Enter your email"></div><div class="field"><label>Password</label><input type="password" id="loginPassword" required placeholder="Enter your password"></div><div class="forgot"><button type="button" onclick="forgotPassword()">Forgot Password?</button></div><button class="main-btn" id="loginButton" type="submit">Login</button><p class="switch-text">Don't have an account? <button type="button" onclick="showForm('register')">Register</button></p></form>
-<form id="registerForm" class="hidden"><h2>Create Account</h2><div class="field"><label>Full Name</label><input type="text" id="fullName" required placeholder="Enter your full name"></div><div class="field"><label>Email Address</label><input type="email" id="registerEmail" required placeholder="Enter your email"></div><div class="field"><label>Password</label><input type="password" id="registerPassword" required minlength="6" placeholder="Create a password"></div><div class="field"><label>Confirm Password</label><input type="password" id="confirmPassword" required placeholder="Confirm your password"></div><button class="main-btn" id="registerButton" type="submit">Create Account</button><p class="switch-text">Already have an account? <button type="button" onclick="showForm('login')">Login</button></p></form><p class="message" id="authMessage"></p></div></section>
-<section class="dashboard hidden" id="dashboard"><header class="header"><h1>SSC LEARN</h1><button class="logout-btn" onclick="logout()">Logout</button></header>
-<div class="welcome"><div class="welcome-panel"><div class="welcome-kicker">Your learning space</div><h2>Welcome, <span id="studentName" class="welcome-name">Student</span></h2><p class="welcome-copy">Learn what you want, whenever you want. Your next step can start right here — at your pace, on your time.</p><div class="welcome-points"><span>Learn at your pace</span><span>Practice topic by topic</span><span>Study anytime</span></div></div><div class="welcome-prompt"><strong>No pressure. No perfect time needed.</strong> Start with one topic, solve one question, and keep moving forward.</div></div>
-<div class="options"><div><h2>Available Courses</h2><div id="courseCards" class="course-grid"><p class="content-status">Loading courses...</p></div></div>
-<div class="option-card notice-card"><h3>Notice</h3><div id="noticeContent"><p class="content-status">Loading announcements...</p></div></div></div></section>
-<section class="page-section hidden" id="paymentPage"><h2 id="paymentTitle">Course Payment</h2><p class="payment-instructions">Scan this QR code using any UPI app and pay <strong id="paymentAmount">₹0</strong>.<br>After payment, enter the UTR / transaction reference number below.</p><img class="payment-qr" src="payment-qr%20.png" alt="UPI Payment QR Code"><div class="field"><label for="utrInput">UTR / Transaction Reference Number</label><input type="text" id="utrInput" maxlength="30" placeholder="Enter UTR number" autocomplete="off"></div><button class="main-btn" id="submitPaymentButton" onclick="submitPayment()">Submit Payment</button><p class="message" id="paymentMessage"></p><button class="back-btn" onclick="backToDashboard()">Back to Dashboard</button></section>
-<section class="page-section hidden" id="subjectPage"><h2 id="subjectPageTitle">Choose Subject</h2><p id="subjectPageDescription">Select a subject to continue.</p><div id="subjectCards" class="options subject-options"></div><p class="message error hidden" id="courseAccessMessage"></p><button class="back-btn" onclick="backToDashboard()">Back to Dashboard</button></section>
-<section class="page-section hidden" id="courseContentPage"><h2 id="courseContentTitle">Course Content</h2><p id="courseContentDescription">Select an item.</p><div id="courseContentList" class="content-list"><p class="content-status">Loading...</p></div><p id="courseContentMessage" class="message"></p><button class="back-btn" id="courseBackButton" onclick="courseGoBack()">Back</button></section>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<section class="auth-page" id="authPage">
+<div class="auth-card">
+<div class="brand">SSC LEARN</div>
+<p class="tagline">Your learning journey starts here</p>
+<div class="tabs">
+<button class="tab active" id="loginTab" onclick="showForm('login')">Login</button>
+<button class="tab" id="registerTab" onclick="showForm('register')">Register</button>
+</div>
+<form id="loginForm">
+<h2>Welcome Back</h2>
+<div class="field"><label>Email Address</label><input type="email" id="loginEmail" required placeholder="Enter your email"></div>
+<div class="field"><label>Password</label><input type="password" id="loginPassword" required placeholder="Enter your password"></div>
+<div class="forgot"><button type="button" onclick="forgotPassword()">Forgot Password?</button></div>
+<button class="main-btn" id="loginButton" type="submit">Login</button>
+<p class="switch-text">Don't have an account? <button type="button" onclick="showForm('register')">Register</button></p>
+</form>
+<form id="registerForm" class="hidden">
+<h2>Create Account</h2>
+<div class="field"><label>Full Name</label><input type="text" id="fullName" required placeholder="Enter your full name"></div>
+<div class="field"><label>Email Address</label><input type="email" id="registerEmail" required placeholder="Enter your email"></div>
+<div class="field"><label>Password</label><input type="password" id="registerPassword" required minlength="6" placeholder="Create a password"></div>
+<div class="field"><label>Confirm Password</label><input type="password" id="confirmPassword" required placeholder="Confirm your password"></div>
+<button class="main-btn" id="registerButton" type="submit">Create Account</button>
+<p class="switch-text">Already have an account? <button type="button" onclick="showForm('login')">Login</button></p>
+</form>
+<p class="message" id="authMessage"></p>
+</div>
+</section>
+
+<section class="dashboard hidden" id="dashboard">
+<header class="header"><h1>SSC LEARN</h1><button class="logout-btn" onclick="logout()">Logout</button></header>
+<div class="welcome">
+<div class="welcome-panel">
+<div class="welcome-kicker">Your learning space</div>
+<h2>Welcome, <span id="studentName" class="welcome-name">Student</span></h2>
+<p class="welcome-copy">Learn what you want, whenever you want. Your next step can start right here — at your pace, on your time.</p>
+<div class="welcome-points"><span>Learn at your pace</span><span>Practice topic by topic</span><span>Study anytime</span></div>
+</div>
+<div class="welcome-prompt"><strong>No pressure. No perfect time needed.</strong> Start with one topic, solve one question, and keep moving forward.</div>
+</div>
+<div class="options">
+<div><h2>Available Courses</h2><div id="courseCards" class="course-grid"><p class="content-status">Loading courses...</p></div></div>
+<div class="option-card notice-card"><h3>Notice</h3><div id="noticeContent"><p class="content-status">Loading announcements...</p></div></div>
+</div>
+</section>
+
+<section class="page-section hidden" id="paymentPage">
+<h2 id="paymentTitle">Course Payment</h2>
+<p class="payment-instructions">Scan this QR code using any UPI app and pay <strong id="paymentAmount">₹0</strong>.<br>After payment, enter the UTR / transaction reference number below.</p>
+<img class="payment-qr" src="payment-qr%20.png" alt="UPI Payment QR Code">
+<div class="field"><label for="utrInput">UTR / Transaction Reference Number</label><input type="text" id="utrInput" maxlength="30" placeholder="Enter UTR number" autocomplete="off"></div>
+<button class="main-btn" id="submitPaymentButton" onclick="submitPayment()">Submit Payment</button>
+<p class="message" id="paymentMessage"></p>
+<button class="back-btn" onclick="backToDashboard()">Back to Dashboard</button>
+</section>
+
+<section class="page-section hidden" id="subjectPage">
+<h2 id="subjectPageTitle">Choose Subject</h2>
+<p id="subjectPageDescription">Select a subject to continue.</p>
+<div id="subjectCards" class="options subject-options"></div>
+<p class="message error hidden" id="courseAccessMessage"></p>
+<button class="back-btn" onclick="backToDashboard()">Back to Dashboard</button>
+</section>
+
+<section class="page-section hidden" id="courseContentPage">
+<h2 id="courseContentTitle">Course Content</h2>
+<p id="courseContentDescription">Select an item.</p>
+<div id="courseContentList" class="content-list"><p class="content-status">Loading...</p></div>
+<p id="courseContentMessage" class="message"></p>
+<button class="back-btn" id="courseBackButton" onclick="courseGoBack()">Back</button>
+</section>
+'''
+
+<!-- PART 2 OF 3: FIREBASE, AUTHENTICATION, DASHBOARD AND PAYMENTS -->
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
-const firebaseConfig={apiKey:"AIzaSyAyKtFLs57rHNuB3wwpGeG6k2iEX_bdfRM",authDomain:"ssc-learn-8668f.firebaseapp.com",projectId:"ssc-learn-8668f",storageBucket:"ssc-learn-8668f.firebasestorage.app",messagingSenderId:"544438624841",appId:"1:544438624841:web:036a4cb9c8525ef2269598",measurementId:"G-1G0MVP5076"};
-firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);
-const authPage=$('authPage'),dashboard=$('dashboard'),subjectPage=$('subjectPage'),paymentPage=$('paymentPage'),courseContentPage=$('courseContentPage'),authMessage=$('authMessage');
-let courses=[],selectedCourse=null,currentCourseSubject='',currentCourseSubjectName='',currentChapterId='',currentChapterName='',currentCourseView='chapters',currentQuestions=[],currentQuestionIndex=0,correctCount=0,incorrectCount=0,answeredQuestions={};
-const subjectTitles={mathematics:'Mathematics',reasoning:'Reasoning',english:'English','general-awareness':'General Awareness'};
-function showMessage(m,err=false){authMessage.textContent=m;authMessage.classList.toggle('error',err)}
-function setLoading(id,loading,label){const b=$(id);b.disabled=loading;b.textContent=loading?'Please wait...':label}
-function showForm(type){const l=$('loginForm'),r=$('registerForm');authMessage.textContent='';authMessage.classList.remove('error');if(type==='login'){l.classList.remove('hidden');r.classList.add('hidden');$('loginTab').classList.add('active');$('registerTab').classList.remove('active')}else{r.classList.remove('hidden');l.classList.add('hidden');$('registerTab').classList.add('active');$('loginTab').classList.remove('active')}}
-function getErrorMessage(e){switch(e.code){case'auth/email-already-in-use':return'This email is already registered. Please login.';case'auth/invalid-email':return'Please enter a valid email address.';case'auth/weak-password':return'Password must be at least 6 characters.';case'auth/user-not-found':case'auth/invalid-credential':case'auth/wrong-password':return'Incorrect email or password.';case'auth/too-many-requests':return'Too many attempts. Please try again later.';case'auth/network-request-failed':return'Network error. Check your internet connection.';case'auth/unauthorized-domain':return'This website domain is not authorized in Firebase.';default:return e.message||'Something went wrong. Please try again.'}}
-$('registerForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('fullName').value.trim(),email=$('registerEmail').value.trim(),password=$('registerPassword').value,confirm=$('confirmPassword').value;if(name.length<2)return showMessage('Please enter your full name.',true);if(password!==confirm)return showMessage('Passwords do not match.',true);setLoading('registerButton',true,'Create Account');showMessage('');try{const result=await auth.createUserWithEmailAndPassword(email,password);await result.user.updateProfile({displayName:name});await db.collection('students').doc(result.user.uid).set({name,email,createdAt:firebase.firestore.FieldValue.serverTimestamp()});$('registerForm').reset();showMessage('Account created successfully!')}catch(error){showMessage(getErrorMessage(error),true)}finally{setLoading('registerButton',false,'Create Account')}});
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();setLoading('loginButton',true,'Login');showMessage('');try{await auth.signInWithEmailAndPassword($('loginEmail').value.trim(),$('loginPassword').value);$('loginForm').reset()}catch(error){showMessage(getErrorMessage(error),true)}finally{setLoading('loginButton',false,'Login')}});
-async function forgotPassword(){const email=$('loginEmail').value.trim();if(!email)return showMessage('Enter your email address first.',true);try{await auth.sendPasswordResetEmail(email);showMessage('Password reset email sent. Check your inbox.')}catch(error){showMessage(getErrorMessage(error),true)}}
-function hidePages(){['paymentPage','subjectPage','courseContentPage'].forEach(id=>$(id).classList.add('hidden'))}
-auth.onAuthStateChanged(async user=>{if(user){$('studentName').textContent=user.displayName||(user.email?user.email.split('@')[0]:'Student');authPage.classList.add('hidden');dashboard.classList.remove('hidden');hidePages();await loadCourses();await loadAnnouncements()}else{dashboard.classList.add('hidden');hidePages();authPage.classList.remove('hidden');courses=[];selectedCourse=null}});
-async function loadCourses(){const box=$('courseCards');box.innerHTML='<p class="content-status">Loading courses...</p>';try{const snap=await db.collection('courses').where('active','==',true).get();courses=snap.docs.map(d=>({id:d.id,...d.data()}));box.innerHTML='';if(!courses.length){box.innerHTML='<p class="content-status">No courses available right now.</p>';return}for(const c of courses){const access=await getCourseStatus(c.id);const card=document.createElement('div');card.className='course-card';const h=document.createElement('h3');h.textContent=c.name||'Course';const desc=document.createElement('p');desc.textContent=c.description||'Explore this course and learn topic by topic.';const price=document.createElement('div');price.className='price';price.textContent='₹'+c.price;const btn=document.createElement('button');btn.className='main-btn';const status=document.createElement('p');status.className='message';if(access.approved){btn.textContent='OPEN COURSE';btn.onclick=()=>openCourse(c)}else if(access.pending){btn.textContent='PENDING APPROVAL';btn.disabled=true;status.textContent='Your payment is waiting for verification.'}else if(Number(c.price)===0){btn.textContent='GET FREE ACCESS';btn.onclick=()=>enrollFreeCourse(c)}else{btn.textContent='BUY NOW';btn.onclick=()=>showPaymentPage(c)}card.append(h,desc,price,btn,status);box.appendChild(card)}}catch(e){console.error(e);box.innerHTML='<p class="content-status">Unable to load courses. Please check your connection and Firestore Rules.</p>'}}
-async function getCourseStatus(courseId){const uid=auth.currentUser.uid;const access=await db.collection('studentCourseAccess').doc(uid+'_'+courseId).get();let approved=access.exists&&access.data().active===true;const p=await db.collection('payments').where('userId','==',uid).where('courseId','==',courseId).get();let pending=p.docs.some(d=>d.data().status==='pending');return{approved,pending}}
-async function loadAnnouncements(){const box=$('noticeContent');box.innerHTML='<p class="content-status">Loading announcements...</p>';try{const accessSnap=await db.collection('studentCourseAccess').where('userId','==',auth.currentUser.uid).where('active','==',true).get();const ids=accessSnap.docs.map(d=>d.data().courseId).filter(Boolean);let notices=[];for(const id of ids){const snap=await db.collection('announcements').where('courseId','==',id).where('active','==',true).get();snap.forEach(d=>notices.push({id:d.id,...d.data()}))}notices.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));box.innerHTML='';if(!notices.length){box.innerHTML='<p class="content-status">No announcements available.</p>';return}notices.forEach(n=>{const item=document.createElement('div');item.className='notice-item';const h=document.createElement('h4');h.textContent=n.title||'Announcement';const p=document.createElement('p');p.textContent=n.message||'';const date=document.createElement('div');date.className='notice-date';date.textContent=n.createdAt?.toDate?n.createdAt.toDate().toLocaleString():'Recently published';item.append(h,p,date);box.appendChild(item)})}catch(e){console.error(e);box.innerHTML='<p class="content-status">Unable to load announcements.</p>'}}
-async function enrollFreeCourse(course){
-  const user=auth.currentUser;
-  if(!user||!course)return;
-  const btn=Array.from(document.querySelectorAll('#courseCards button')).find(b=>b.textContent==='GET FREE ACCESS');
-  if(btn){btn.disabled=true;btn.textContent='ADDING...';}
-  try{
-    if(Number(course.price)!==0)throw new Error('This course is not free.');
-    await db.collection('studentCourseAccess').doc(user.uid+'_'+course.id).set({
-      userId:user.uid,
-      courseId:course.id,
-      active:true,
-      updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-    },{merge:true});
-    await loadCourses();
-  }catch(e){
-    console.error(e);
-    alert('Could not add free course: '+e.message);
-    await loadCourses();
+const firebaseConfig = {
+  apiKey: "AIzaSyAyKtFLs57rHNuB3wwpGeG6k2iEX_bdfRM",
+  authDomain: "ssc-learn-8668f.firebaseapp.com",
+  projectId: "ssc-learn-8668f",
+  storageBucket: "ssc-learn-8668f.firebasestorage.app",
+  messagingSenderId: "544438624841",
+  appId: "1:544438624841:web:036a4cb9c8525ef2269598",
+  measurementId: "G-1G0MVP5076"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+let selectedCourse = null;
+let selectedSubject = null;
+let selectedChapter = null;
+let selectedTopic = null;
+let currentQuestions = [];
+let currentQuestionIndex = 0;
+let score = 0;
+let accessMonitor = null;
+let accessCheckBusy = false;
+
+const $ = id => document.getElementById(id);
+
+function showPage(pageId) {
+  document.querySelectorAll("section[id$='Page']").forEach(section => {
+    section.style.display = "none";
+  });
+
+  const page = $(pageId);
+  if (page) page.style.display = "block";
+}
+
+function showMessage(message, type = "error") {
+  alert(message);
+}
+
+function showAuthPage() {
+  stopAccessMonitor();
+  selectedCourse = null;
+  currentQuestions = [];
+  showPage("authPage");
+}
+
+function showDashboard() {
+  stopAccessMonitor();
+  selectedCourse = null;
+  selectedSubject = null;
+  selectedChapter = null;
+  selectedTopic = null;
+  currentQuestions = [];
+  showPage("dashboardPage");
+  if (auth.currentUser) {
+    loadCourses();
+    loadAnnouncements();
   }
 }
-function showPaymentPage(course){selectedCourse=course;dashboard.classList.add('hidden');hidePages();paymentPage.classList.remove('hidden');$('paymentTitle').textContent=course.name+' Payment';$('paymentAmount').textContent='₹'+course.price;$('paymentMessage').textContent='';$('paymentMessage').classList.remove('error');$('utrInput').value=''}
-async function submitPayment(){const user=auth.currentUser,utr=$('utrInput').value.trim(),msg=$('paymentMessage'),btn=$('submitPaymentButton');if(!user||!selectedCourse)return;msg.classList.remove('error');if(!/^[A-Za-z0-9-]{8,30}$/.test(utr)){msg.textContent='Enter a valid UTR/reference number (8–30 letters or numbers; hyphens allowed).';msg.classList.add('error');return}btn.disabled=true;btn.textContent='Submitting...';try{const old=await db.collection('payments').where('userId','==',user.uid).where('courseId','==',selectedCourse.id).get();if(old.docs.some(d=>d.data().status==='pending')){msg.textContent='A payment request is already pending for this course.';return}await db.collection('payments').doc(utr).set({userId:user.uid,utr,amount:Number(selectedCourse.price),courseId:selectedCourse.id,status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});msg.textContent='Payment request submitted. Access will be enabled after admin verifies the payment.';$('utrInput').value=''}catch(e){console.error(e);msg.textContent=e.code==='permission-denied'?'This UTR may already be used, or the request was not allowed. Check the number and try again.':'Could not submit your request: '+e.message;msg.classList.add('error')}finally{btn.disabled=false;btn.textContent='Submit Payment'}}
-function openCourse(course){selectedCourse=course;$('subjectPageTitle').textContent=course.name;$('subjectPageDescription').textContent='Choose a subject from this course.';$('subjectCards').innerHTML='<p class="content-status">Loading subjects...</p>';dashboard.classList.add('hidden');hidePages();subjectPage.classList.remove('hidden');loadSubjects(course.id)}
-async function loadSubjects(courseId){try{const snap=await db.collection('courseSubjects').where('courseId','==',courseId).where('active','==',true).get();const subjects=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order||0)-(b.order||0));const box=$('subjectCards');box.innerHTML='';if(!subjects.length){box.innerHTML='<p class="content-status">No subjects added to this course yet.</p>';return}subjects.forEach(s=>{const card=document.createElement('div');card.className='option-card';const h=document.createElement('h3');h.textContent=s.name;const b=document.createElement('button');b.className='main-btn';b.textContent='Open';b.onclick=()=>openSubject(s);card.append(h,b);box.appendChild(card)})}catch(e){console.error(e);$('subjectCards').innerHTML='<p class="content-status">Unable to load subjects. Check Firestore Rules.</p>'}}
-async function openSubject(subject){currentCourseSubject=subject.id;currentCourseSubjectName=subject.name;currentCourseView='chapters';currentChapterId='';currentChapterName='';subjectPage.classList.add('hidden');courseContentPage.classList.remove('hidden');await loadCourseChapters()}
-async function loadCourseChapters(){currentCourseView='chapters';currentChapterId='';currentChapterName='';$('courseContentTitle').textContent=currentCourseSubjectName;$('courseContentDescription').textContent='Select a chapter to continue.';$('courseBackButton').textContent='Back to Subjects';$('courseContentList').innerHTML='<p class="content-status">Loading chapters...</p>';try{const snap=await db.collection('courseChapters').where('courseId','==',selectedCourse.id).where('subjectId','==',currentCourseSubject).where('active','==',true).get();const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));renderContentButtons(items,'No chapters available yet.',x=>loadCourseTopics(x))}catch(e){console.error(e);$('courseContentList').innerHTML='<p class="content-status">Unable to load chapters. Check Firestore Rules.</p>'}}
-async function loadCourseTopics(chapter){currentCourseView='topics';currentChapterId=chapter.id;currentChapterName=chapter.name;$('courseContentTitle').textContent=chapter.name;$('courseContentDescription').textContent='Choose a topic to start learning.';$('courseBackButton').textContent='Back to Chapters';$('courseContentList').innerHTML='<p class="content-status">Loading topics...</p>';try{const snap=await db.collection('courseTopics').where('courseId','==',selectedCourse.id).where('chapterId','==',chapter.id).where('active','==',true).get();const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));renderContentButtons(items,'No topics available in this chapter yet.',openCourseTopic)}catch(e){console.error(e);$('courseContentList').innerHTML='<p class="content-status">Unable to load topics. Check Firestore Rules.</p>'}}
-function renderContentButtons(items,empty,fn){const box=$('courseContentList');box.innerHTML='';if(!items.length){box.innerHTML='<p class="content-status">'+empty+'</p>';return}items.forEach(item=>{const card=document.createElement('div'),b=document.createElement('button');card.className='content-item';b.className='main-btn';b.textContent=item.name||'Open';b.onclick=()=>fn(item);card.appendChild(b);box.appendChild(card)})}
-async function openCourseTopic(topic){currentQuestions=[];currentQuestionIndex=0;correctCount=0;incorrectCount=0;answeredQuestions={};currentCourseView='topic';$('courseContentTitle').textContent=topic.name;$('courseContentDescription').textContent='Answer each question and check your result.';$('courseBackButton').textContent='Back to Topics';$('courseContentList').innerHTML='<p class="content-status">Loading questions...</p>';try{const snap=await db.collection('courseQuestions').where('courseId','==',selectedCourse.id).where('topicId','==',topic.id).where('active','==',true).get();currentQuestions=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));if(!currentQuestions.length){$('courseContentList').innerHTML='<p class="content-status">No questions available yet.</p>';return}showCurrentQuestion()}catch(e){console.error(e);$('courseContentList').innerHTML='<p class="content-status">Unable to load questions. Check Firestore Rules.</p>'}}
-function showCurrentQuestion(){const q=currentQuestions[currentQuestionIndex];if(!q)return;const box=$('courseContentList');box.innerHTML='';const card=document.createElement('div');card.className='question-card';const counter=document.createElement('p');counter.className='question-counter';counter.textContent=`Question ${currentQuestionIndex+1} of ${currentQuestions.length}`;const question=document.createElement('div');question.className='question-text';question.textContent=q.question||'';const input=document.createElement('input');input.type='text';input.id='studentAnswer';input.className='answer-input';input.placeholder='Write your answer here';input.autocomplete='off';const check=document.createElement('button');check.className='main-btn check-btn';check.textContent='Check Answer';check.onclick=checkCurrentAnswer;const feedback=document.createElement('div');feedback.id='answerFeedback';const nav=document.createElement('div');nav.className='question-navigation';const prev=document.createElement('button');prev.className='back-btn';prev.textContent='Previous';prev.disabled=currentQuestionIndex===0;prev.onclick=()=>{if(currentQuestionIndex>0){currentQuestionIndex--;showCurrentQuestion()}};const next=document.createElement('button');next.className='back-btn';next.textContent=currentQuestionIndex===currentQuestions.length-1?'Finish':'Next';next.onclick=()=>{if(currentQuestionIndex<currentQuestions.length-1){currentQuestionIndex++;showCurrentQuestion()}else showQuestionSummary()};nav.append(prev,next);const progress=document.createElement('p');progress.className='progress-info';progress.textContent=`Correct: ${correctCount} | Incorrect: ${incorrectCount}`;card.append(counter,question,input,check,feedback,nav,progress);box.appendChild(card);const saved=answeredQuestions[q.id];if(saved){input.value=saved.userAnswer;displayAnswerFeedback(saved)}}
-function normalizeAnswer(v){return String(v??'').trim().toLowerCase().replace(/\s+/g,' ')}
-function checkCurrentAnswer(){const q=currentQuestions[currentQuestionIndex],input=$('studentAnswer'),feedback=$('answerFeedback'),ua=normalizeAnswer(input.value);if(!ua){feedback.className='answer-feedback answer-wrong';feedback.textContent='Please write your answer first.';return}const correct=ua===normalizeAnswer(q.answer),previous=answeredQuestions[q.id];if(previous){if(previous.correct)correctCount--;else incorrectCount--}const result={userAnswer:input.value.trim(),correct,answer:q.answer,explanation:q.explanation};answeredQuestions[q.id]=result;if(correct)correctCount++;else incorrectCount++;displayAnswerFeedback(result);const p=document.querySelector('.progress-info');if(p)p.textContent=`Correct: ${correctCount} | Incorrect: ${incorrectCount}`}
-function displayAnswerFeedback(r){const f=$('answerFeedback');if(!f)return;f.innerHTML='';f.className='answer-feedback '+(r.correct?'answer-correct':'answer-wrong');const s=document.createElement('strong');s.textContent=r.correct?'Correct Answer!':'Incorrect Answer.';const a=document.createElement('p');a.style.marginTop='10px';a.textContent='Correct answer: '+(r.answer??currentQuestions[currentQuestionIndex].answer);const ex=document.createElement('p');ex.className='answer-explanation';ex.textContent='Explanation: '+(r.explanation??currentQuestions[currentQuestionIndex].explanation);f.append(s,a,ex)}
-function showQuestionSummary(){const total=correctCount+incorrectCount,box=$('courseContentList');box.innerHTML='';const card=document.createElement('div');card.className='score-card';const h=document.createElement('h3');h.textContent='Topic Completed!';const a=document.createElement('p');a.textContent=`Questions attempted: ${total} / ${currentQuestions.length}`;const c=document.createElement('p');c.textContent='Correct answers: '+correctCount;const i=document.createElement('p');i.textContent='Incorrect answers: '+incorrectCount;const ac=document.createElement('p');ac.textContent='Accuracy: '+(total?Math.round(correctCount/total*100):0)+'%';const retry=document.createElement('button');retry.className='main-btn';retry.style.marginTop='18px';retry.textContent='Retry Topic';retry.onclick=()=>{currentQuestionIndex=0;correctCount=0;incorrectCount=0;answeredQuestions={};showCurrentQuestion()};card.append(h,a,c,i,ac,retry);box.appendChild(card)}
-function courseGoBack(){if(currentCourseView==='topic'){loadCourseTopics({id:currentChapterId,name:currentChapterName});return}if(currentCourseView==='topics'){loadCourseChapters();return}courseContentPage.classList.add('hidden');subjectPage.classList.remove('hidden')}
-async function backToDashboard(){hidePages();dashboard.classList.remove('hidden');if(auth.currentUser){await loadCourses();await loadAnnouncements()}}
-async function logout(){try{await auth.signOut()}catch(e){alert(getErrorMessage(e))}}
-</script></body></html>
+
+function stopAccessMonitor() {
+  if (accessMonitor) {
+    clearInterval(accessMonitor);
+    accessMonitor = null;
+  }
+}
+
+function getErrorMessage(error) {
+  if (error && error.code === "permission-denied") {
+    return "Access denied. Your course access may have been revoked.";
+  }
+  return error && error.message ? error.message : "Something went wrong.";
+}
+
+/* AUTHENTICATION */
+
+async function loginUser() {
+  const email = $("loginEmail")?.value.trim();
+  const password = $("loginPassword")?.value;
+
+  if (!email || !password) {
+    showMessage("Please enter your email and password.");
+    return;
+  }
+
+  try {
+    await auth.signInWithEmailAndPassword(email, password);
+  } catch (error) {
+    showMessage(getErrorMessage(error));
+  }
+}
+
+async function registerUser() {
+  const name = $("registerName")?.value.trim();
+  const email = $("registerEmail")?.value.trim();
+  const password = $("registerPassword")?.value;
+  const confirmPassword = $("confirmPassword")?.value;
+
+  if (!name || !email || !password || !confirmPassword) {
+    showMessage("Please fill in all fields.");
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    showMessage("Passwords do not match.");
+    return;
+  }
+
+  if (password.length < 6) {
+    showMessage("Password must contain at least 6 characters.");
+    return;
+  }
+
+  try {
+    const result = await auth.createUserWithEmailAndPassword(email, password);
+
+    await db.collection("students").doc(result.user.uid).set({
+      name: name,
+      email: email,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    showMessage("Registration successful. Welcome to SSC LEARN!", "success");
+  } catch (error) {
+    showMessage(getErrorMessage(error));
+  }
+}
+
+async function forgotPassword() {
+  const email = $("loginEmail")?.value.trim();
+
+  if (!email) {
+    showMessage("Enter your email address first.");
+    return;
+  }
+
+  try {
+    await auth.sendPasswordResetEmail(email);
+    showMessage("Password reset email sent. Check your inbox.", "success");
+  } catch (error) {
+    showMessage(getErrorMessage(error));
+  }
+}
+
+async function logoutUser() {
+  stopAccessMonitor();
+  try {
+    await auth.signOut();
+  } catch (error) {
+    showMessage(getErrorMessage(error));
+  }
+}
+
+/* AUTH STATE */
+
+auth.onAuthStateChanged(async user => {
+  if (user) {
+    try {
+      const studentDoc = await db.collection("students").doc(user.uid).get();
+      const student = studentDoc.exists ? studentDoc.data() : {};
+      const welcome = $("welcomeName");
+
+      if (welcome) {
+        welcome.textContent = student.name || user.email || "Student";
+      }
+
+      showDashboard();
+    } catch (error) {
+      showMessage(getErrorMessage(error));
+      showDashboard();
+    }
+  } else {
+    stopAccessMonitor();
+    showAuthPage();
+  }
+});
+
+/* COURSE STATUS */
+
+async function getCourseStatus(courseId) {
+  const uid = auth.currentUser.uid;
+
+  const accessRef = db.collection("studentCourseAccess")
+    .doc(uid + "_" + courseId);
+
+  const accessDoc = await accessRef.get();
+
+  if (accessDoc.exists && accessDoc.data().active === true) {
+    return { approved: true, pending: false };
+  }
+
+  const accessUpdatedAt = accessDoc.exists
+    ? accessDoc.data().updatedAt
+    : null;
+
+  const payments = await db.collection("payments")
+    .where("userId", "==", uid)
+    .where("courseId", "==", courseId)
+    .get();
+
+  let pending = false;
+
+  payments.forEach(doc => {
+    const payment = doc.data();
+
+    if (payment.status !== "pending") return;
+
+    // If access was revoked, only a newer payment can show pending.
+    if (accessUpdatedAt && payment.createdAt) {
+      if (payment.createdAt.toMillis() > accessUpdatedAt.toMillis()) {
+        pending = true;
+      }
+    } else if (!accessUpdatedAt) {
+      pending = true;
+    }
+  });
+
+  return { approved: false, pending: pending };
+}
+
+/* DASHBOARD */
+
+async function loadCourses() {
+  const container = $("coursesContainer");
+  if (!container || !auth.currentUser) return;
+
+  container.innerHTML = "<p>Loading courses...</p>";
+
+  try {
+    const snapshot = await db.collection("courses")
+      .where("active", "==", true)
+      .get();
+
+    if (snapshot.empty) {
+      container.innerHTML = "<p>No courses available right now.</p>";
+      return;
+    }
+
+    container.innerHTML = "";
+
+    for (const doc of snapshot.docs) {
+      const course = doc.data();
+      const courseId = doc.id;
+      const status = await getCourseStatus(courseId);
+
+      let buttonText = "BUY NOW";
+      let buttonAction = `openPayment('${courseId}')`;
+
+      if (status.approved) {
+        buttonText = "OPEN COURSE";
+        buttonAction = `openCourse('${courseId}')`;
+      } else if (status.pending) {
+        buttonText = "PENDING APPROVAL";
+        buttonAction = "";
+      } else if (Number(course.price) === 0) {
+        buttonText = "GET FREE ACCESS";
+        buttonAction = `getFreeAccess('${courseId}')`;
+      }
+
+      const card = document.createElement("div");
+      card.className = "course-card";
+
+      const heading = document.createElement("h3");
+      heading.textContent = course.name || "Course";
+
+      const description = document.createElement("p");
+      description.textContent = course.description || "";
+
+      const price = document.createElement("p");
+      price.textContent = Number(course.price) === 0
+        ? "FREE"
+        : "₹" + course.price;
+
+      const button = document.createElement("button");
+      button.textContent = buttonText;
+      button.disabled = status.pending;
+      if (buttonAction) {
+        button.setAttribute("onclick", buttonAction);
+      }
+
+      card.append(heading, description, price, button);
+      container.appendChild(card);
+    }
+  } catch (error) {
+    container.innerHTML = "<p>" + getErrorMessage(error) + "</p>";
+  }
+}
+
+/* ANNOUNCEMENTS */
+
+async function loadAnnouncements() {
+  const container = $("announcementsContainer");
+  if (!container || !auth.currentUser) return;
+
+  container.innerHTML = "";
+
+  try {
+    const snapshot = await db.collection("announcements")
+      .where("active", "==", true)
+      .get();
+
+    for (const doc of snapshot.docs) {
+      const data = doc.data();
+
+      let status;
+      try {
+        status = await getCourseStatus(data.courseId);
+      } catch (error) {
+        continue;
+      }
+
+      if (!status.approved) continue;
+
+      const item = document.createElement("div");
+      item.className = "announcement-card";
+
+      const title = document.createElement("h3");
+      title.textContent = data.title || "Notice";
+
+      const message = document.createElement("p");
+      message.textContent = data.message || "";
+
+      item.append(title, message);
+      container.appendChild(item);
+    }
+
+    if (!container.children.length) {
+      container.innerHTML = "<p>No announcements available.</p>";
+    }
+  } catch (error) {
+    container.innerHTML = "<p>" + getErrorMessage(error) + "</p>";
+  }
+}
+
+/* FREE COURSE ENROLLMENT */
+
+async function getFreeAccess(courseId) {
+  if (!auth.currentUser) return;
+
+  try {
+    const courseDoc = await db.collection("courses").doc(courseId).get();
+
+    if (!courseDoc.exists || Number(courseDoc.data().price) !== 0) {
+      showMessage("This is not a free course.");
+      return;
+    }
+
+    await db.collection("studentCourseAccess")
+      .doc(auth.currentUser.uid + "_" + courseId)
+      .set({
+        userId: auth.currentUser.uid,
+        courseId: courseId,
+        active: true,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+    showMessage("Free course access activated!", "success");
+    await loadCourses();
+  } catch (error) {
+    showMessage(getErrorMessage(error));
+  }
+}
+
+/* PAYMENT PAGE */
+
+async function openPayment(courseId) {
+  if (!auth.currentUser) return;
+
+  try {
+    const status = await getCourseStatus(courseId);
+
+    if (status.approved) {
+      await openCourse(courseId);
+      return;
+    }
+
+    if (status.pending) {
+      showMessage("Your payment is already waiting for approval.");
+      return;
+    }
+
+    const courseDoc = await db.collection("courses").doc(courseId).get();
+
+    if (!courseDoc.exists || !courseDoc.data().active) {
+      showMessage("This course is currently unavailable.");
+      return;
+    }
+
+    selectedCourse = {
+      id: courseId,
+      ...courseDoc.data()
+    };
+
+    const name = $("paymentCourseName");
+    const amount = $("paymentAmount");
+    const qr = $("paymentQR");
+
+    if (name) name.textContent = selectedCourse.name || "Course";
+    if (amount) amount.textContent = "₹" + selectedCourse.price;
+
+    if (qr) {
+      qr.src = "payment-qr%20.png";
+      qr.alt = "Payment QR Code";
+    }
+
+    showPage("paymentPage");
+  } catch (error) {
+    showMessage(getErrorMessage(error));
+  }
+}
+
+async function submitPayment() {
+  if (!auth.currentUser || !selectedCourse) {
+    showMessage("Please select a course first.");
+    return;
+  }
+
+  const utrInput = $("utrInput");
+  const utr = utrInput?.value.trim();
+
+  if (!utr || utr.length < 8 || utr.length > 30) {
+    showMessage("Enter a valid UTR number (8 to 30 characters).");
+    return;
+  }
+
+  try {
+    const status = await getCourseStatus(selectedCourse.id);
+
+    if (status.approved) {
+      showMessage("You already have access to this course.");
+      showDashboard();
+      return;
+    }
+
+    if (status.pending) {
+      showMessage("A payment is already waiting for approval.");
+      return;
+    }
+
+    const paymentRef = db.collection("payments").doc(utr);
+    const existingPayment = await paymentRef.get();
+
+    if (existingPayment.exists) {
+      showMessage("This UTR number has already been submitted.");
+      return;
+    }
+
+    await paymentRef.set({
+      userId: auth.currentUser.uid,
+      utr: utr,
+      amount: Number(selectedCourse.price),
+      courseId: selectedCourse.id,
+      status: "pending",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    if (utrInput) utrInput.value = "";
+
+    showMessage("Payment submitted. Please wait for admin approval.", "success");
+    showDashboard();
+  } catch (error) {
+    showMessage(getErrorMessage(error));
+  }
+}
+
+/* END OF PART 2
+   Do not add closing </script> or </body> here.
+   PART 3 will continue inside this same script. */
+
+<!-- PART 3 OF 3: COURSE ACCESS, CONTENT, QUIZ AND FINAL CLOSING TAGS -->
+
+/* COURSE ACCESS VERIFICATION */
+
+async function verifySelectedCourse() {
+  if (!auth.currentUser || !selectedCourse) return false;
+
+  try {
+    const accessDoc = await db.collection("studentCourseAccess")
+      .doc(auth.currentUser.uid + "_" + selectedCourse.id)
+      .get();
+
+    if (accessDoc.exists && accessDoc.data().active === true) {
+      return true;
+    }
+
+    showMessage("Your access to this course is no longer active.");
+    showDashboard();
+    return false;
+  } catch (error) {
+    showMessage(getErrorMessage(error));
+    showDashboard();
+    return false;
+  }
+}
+
+/* AUTOMATIC ACCESS MONITOR */
+
+function startAccessMonitor() {
+  stopAccessMonitor();
+
+  accessMonitor = setInterval(async () => {
+    if (accessCheckBusy || !selectedCourse) return;
+
+    const subjectPage = $("subjectPage");
+    const contentPage = $("courseContentPage");
+
+    const subjectVisible = subjectPage &&
+      subjectPage.style.display !== "none";
+
+    const contentVisible = contentPage &&
+      contentPage.style.display !== "none";
+
+    if (!subjectVisible && !contentVisible) return;
+
+    accessCheckBusy = true;
+
+    try {
+      const accessDoc = await db.collection("studentCourseAccess")
+        .doc(auth.currentUser.uid + "_" + selectedCourse.id)
+        .get();
+
+      if (!accessDoc.exists || accessDoc.data().active !== true) {
+        showMessage("Your course access has been revoked.");
+        showDashboard();
+      }
+    } catch (error) {
+      showMessage(getErrorMessage(error));
+      showDashboard();
+    } finally {
+      accessCheckBusy = false;
+    }
+  }, 15000);
+}
+
+/* SMALL CONTENT HELPERS */
+
+function makeContentCard(titleText, descriptionText, clickFunction) {
+  const card = document.createElement("div");
+  card.className = "course-card";
+
+  const title = document.createElement("h3");
+  title.textContent = titleText || "";
+
+  card.appendChild(title);
+
+  if (descriptionText) {
+    const description = document.createElement("p");
+    description.textContent = descriptionText;
+    card.appendChild(description);
+  }
+
+  const button = document.createElement("button");
+  button.textContent = "OPEN";
+  button.addEventListener("click", clickFunction);
+
+  card.appendChild(button);
+  return card;
+}
+
+function getContentContainer(ids) {
+  for (const id of ids) {
+    const element = $(id);
+    if (element) return element;
+  }
+  return null;
+}
+
+function showContentError(container, error) {
+  if (container) {
+    container.textContent = getErrorMessage(error);
+  } else {
+    showMessage(getErrorMessage(error));
+  }
+}
+
+/* OPEN COURSE */
+
+async function openCourse(courseId) {
+  if (!auth.currentUser) return;
+
+  try {
+    const status = await getCourseStatus(courseId);
+
+    if (!status.approved) {
+      showMessage("You do not have active access to this course.");
+      await loadCourses();
+      return;
+    }
+
+    const courseDoc = await db.collection("courses").doc(courseId).get();
+
+    if (!courseDoc.exists || !courseDoc.data().active) {
+      showMessage("This course is currently unavailable.");
+      await loadCourses();
+      return;
+    }
+
+    selectedCourse = {
+      id: courseId,
+      ...courseDoc.data()
+    };
+
+    selectedSubject = null;
+    selectedChapter = null;
+    selectedTopic = null;
+    currentQuestions = [];
+
+    await loadSubjects();
+  } catch (error) {
+    showMessage(getErrorMessage(error));
+  }
+}
+
+/* SUBJECTS */
+
+async function loadSubjects() {
+  if (!await verifySelectedCourse()) return;
+
+  const container = getContentContainer([
+    "subjectsContainer",
+    "subjectContainer",
+    "subjectList"
+  ]);
+
+  if (!container) {
+    showMessage("Subjects container was not found in the HTML.");
+    return;
+  }
+
+  container.innerHTML = "<p>Loading subjects...</p>";
+
+  try {
+    const snapshot = await db.collection("courseSubjects")
+      .where("courseId", "==", selectedCourse.id)
+      .where("active", "==", true)
+      .get();
+
+    if (!await verifySelectedCourse()) return;
+
+    container.innerHTML = "";
+
+    if (snapshot.empty) {
+      container.innerHTML = "<p>No subjects available yet.</p>";
+    } else {
+      snapshot.forEach(doc => {
+        const subject = doc.data();
+
+        container.appendChild(
+          makeContentCard(
+            subject.name,
+            "",
+            () => openSubject(doc.id, subject)
+          )
+        );
+      });
+    }
+
+    showPage("subjectPage");
+    startAccessMonitor();
+  } catch (error) {
+    showContentError(container, error);
+  }
+}
+
+async function openSubject(subjectId, subjectData) {
+  if (!await verifySelectedCourse()) return;
+
+  selectedSubject = {
+    id: subjectId,
+    ...subjectData
+  };
+
+  selectedChapter = null;
+  selectedTopic = null;
+  currentQuestions = [];
+
+  await loadCourseChapters();
+}
+
+/* CHAPTERS */
+
+async function loadCourseChapters() {
+  if (!await verifySelectedCourse()) return;
+
+  const container = getContentContainer([
+    "chaptersContainer",
+    "chapterContainer",
+    "courseContentContainer"
+  ]);
+
+  if (!container) {
+    showMessage("Chapters container was not found in the HTML.");
+    return;
+  }
+
+  container.innerHTML = "<p>Loading chapters...</p>";
+
+  try {
+    const snapshot = await db.collection("courseChapters")
+      .where("courseId", "==", selectedCourse.id)
+      .where("subjectId", "==", selectedSubject.id)
+      .where("active", "==", true)
+      .get();
+
+    if (!await verifySelectedCourse()) return;
+
+    container.innerHTML = "";
+
+    const chapters = snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    chapters.sort((a, b) => Number(a.order || 0) - Number(b.order || 0));
+
+    if (!chapters.length) {
+      container.innerHTML = "<p>No chapters available yet.</p>";
+    } else {
+      chapters.forEach(chapter => {
+        container.appendChild(
+          makeContentCard(
+            chapter.name,
+            "",
+            () => openChapter(chapter)
+          )
+        );
+      });
+    }
+
+    const title = $("courseContentTitle");
+    if (title) {
+      title.textContent = selectedSubject.name || "Chapters";
+    }
+
+    showPage("courseContentPage");
+    startAccessMonitor();
+  } catch (error) {
+    showContentError(container, error);
+  }
+}
+
+async function openChapter(chapter) {
+  if (!await verifySelectedCourse()) return;
+
+  selectedChapter = chapter;
+  selectedTopic = null;
+  currentQuestions = [];
+
+  await loadCourseTopics();
+}
+
+/* TOPICS */
+
+async function loadCourseTopics() {
+  if (!await verifySelectedCourse()) return;
+
+  const container = getContentContainer([
+    "topicsContainer",
+    "topicContainer",
+    "courseContentContainer"
+  ]);
+
+  if (!container) {
+    showMessage("Topics container was not found in the HTML.");
+    return;
+  }
+
+  container.innerHTML = "<p>Loading topics...</p>";
+
+  try {
+    const snapshot = await db.collection("courseTopics")
+      .where("courseId", "==", selectedCourse.id)
+      .where("subjectId", "==", selectedSubject.id)
+      .where("chapterId", "==", selectedChapter.id)
+      .where("active", "==", true)
+      .get();
+
+    if (!await verifySelectedCourse()) return;
+
+    container.innerHTML = "";
+
+    const topics = snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    topics.sort((a, b) => Number(a.order || 0) - Number(b.order || 0));
+
+    if (!topics.length) {
+      container.innerHTML = "<p>No topics available yet.</p>";
+    } else {
+      topics.forEach(topic => {
+        container.appendChild(
+          makeContentCard(
+            topic.name,
+            "",
+            () => openCourseTopic(topic)
+          )
+        );
+      });
+    }
+
+    const title = $("courseContentTitle");
+    if (title) {
+      title.textContent = selectedChapter.name || "Topics";
+    }
+
+    showPage("courseContentPage");
+    startAccessMonitor();
+  } catch (error) {
+    showContentError(container, error);
+  }
+}
+
+/* QUESTIONS */
+
+async function openCourseTopic(topic) {
+  if (!await verifySelectedCourse()) return;
+
+  selectedTopic = topic;
+
+  const container = getContentContainer([
+    "questionsContainer",
+    "questionContainer",
+    "courseContentContainer"
+  ]);
+
+  if (!container) {
+    showMessage("Questions container was not found in the HTML.");
+    return;
+  }
+
+  container.innerHTML = "<p>Loading questions...</p>";
+
+  try {
+    const snapshot = await db.collection("courseQuestions")
+      .where("courseId", "==", selectedCourse.id)
+      .where("subjectId", "==", selectedSubject.id)
+      .where("chapterId", "==", selectedChapter.id)
+      .where("topicId", "==", selectedTopic.id)
+      .where("active", "==", true)
+      .get();
+
+    // Check again after fetching questions.
+    if (!await verifySelectedCourse()) return;
+
+    currentQuestions = snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    currentQuestions.sort(
+      (a, b) => Number(a.order || 0) - Number(b.order || 0)
+    );
+
+    currentQuestionIndex = 0;
+    score = 0;
+
+    if (!currentQuestions.length) {
+      container.innerHTML = "<p>No questions available in this topic yet.</p>";
+      showPage("courseContentPage");
+      startAccessMonitor();
+      return;
+    }
+
+    showPage("courseContentPage");
+    startAccessMonitor();
+    displayQuestion();
+  } catch (error) {
+    showContentError(container, error);
+  }
+}
+
+/* QUIZ DISPLAY */
+
+function displayQuestion() {
+  const container = getContentContainer([
+    "questionsContainer",
+    "questionContainer",
+    "courseContentContainer"
+  ]);
+
+  if (!container) return;
+
+  if (currentQuestionIndex >= currentQuestions.length) {
+    displayQuizResult();
+    return;
+  }
+
+  const question = currentQuestions[currentQuestionIndex];
+
+  container.innerHTML = "";
+
+  const progress = document.createElement("p");
+  progress.textContent =
+    "Question " + (currentQuestionIndex + 1) +
+    " of " + currentQuestions.length;
+
+  const questionText = document.createElement("h3");
+  questionText.textContent = question.question || "";
+
+  const answerInput = document.createElement("textarea");
+  answerInput.id = "quizAnswerInput";
+  answerInput.placeholder = "Type your answer here...";
+  answerInput.rows = 3;
+
+  const submitButton = document.createElement("button");
+  submitButton.textContent = "SUBMIT ANSWER";
+  submitButton.addEventListener("click", checkAnswer);
+
+  const feedback = document.createElement("p");
+  feedback.id = "quizFeedback";
+
+  const explanation = document.createElement("p");
+  explanation.id = "quizExplanation";
+
+  container.append(
+    progress,
+    questionText,
+    answerInput,
+    submitButton,
+    feedback,
+    explanation
+  );
+}
+
+function normalizeAnswer(value) {
+  return String(value || "")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ");
+}
+
+/* CHECK ANSWER */
+
+async function checkAnswer() {
+  if (!await verifySelectedCourse()) return;
+
+  const question = currentQuestions[currentQuestionIndex];
+  if (!question) return;
+
+  const input = $("quizAnswerInput");
+  const feedback = $("quizFeedback");
+  const explanation = $("quizExplanation");
+
+  if (!input || !feedback) return;
+
+  const userAnswer = normalizeAnswer(input.value);
+  const correctAnswer = normalizeAnswer(question.answer);
+
+  if (!userAnswer) {
+    feedback.textContent = "Please enter your answer.";
+    return;
+  }
+
+  if (userAnswer === correctAnswer) {
+    feedback.textContent = "Correct answer!";
+    score++;
+  } else {
+    feedback.textContent = "Incorrect. Correct answer: " +
+      (question.answer || "Not provided");
+  }
+
+  if (explanation) {
+    explanation.textContent = question.explanation
+      ? "Explanation: " + question.explanation
+      : "";
+  }
+
+  input.disabled = true;
+
+  const submitButton = document.querySelector(
+    "#questionsContainer button, #questionContainer button, #courseContentContainer button"
+  );
+
+  if (submitButton) {
+    submitButton.textContent =
+      currentQuestionIndex === currentQuestions.length - 1
+        ? "VIEW RESULT"
+        : "NEXT QUESTION";
+
+    submitButton.onclick = nextQuestion;
+  }
+}
+
+function nextQuestion() {
+  currentQuestionIndex++;
+  displayQuestion();
+}
+
+/* QUIZ RESULT */
+
+function displayQuizResult() {
+  const container = getContentContainer([
+    "questionsContainer",
+    "questionContainer",
+    "courseContentContainer"
+  ]);
+
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  const heading = document.createElement("h2");
+  heading.textContent = "Quiz Completed!";
+
+  const result = document.createElement("p");
+  result.textContent =
+    "Your score: " + score + " / " + currentQuestions.length;
+
+  const retryButton = document.createElement("button");
+  retryButton.textContent = "RETRY QUIZ";
+  retryButton.onclick = () => {
+    currentQuestionIndex = 0;
+    score = 0;
+    displayQuestion();
+  };
+
+  const backButton = document.createElement("button");
+  backButton.textContent = "BACK";
+  backButton.onclick = courseGoBack;
+
+  container.append(heading, result, retryButton, backButton);
+}
+
+/* BACK NAVIGATION */
+
+async function courseGoBack() {
+  if (!selectedCourse) {
+    showDashboard();
+    return;
+  }
+
+  if (!await verifySelectedCourse()) return;
+
+  if (selectedTopic) {
+    selectedTopic = null;
+    currentQuestions = [];
+    await loadCourseTopics();
+    return;
+  }
+
+  if (selectedChapter) {
+    selectedChapter = null;
+    await loadCourseChapters();
+    return;
+  }
+
+  if (selectedSubject) {
+    selectedSubject = null;
+    await loadSubjects();
+    return;
+  }
+
+  showDashboard();
+}
+
+/* FINAL INITIALIZATION */
+
+window.addEventListener("beforeunload", () => {
+  stopAccessMonitor();
+});
+
+// END OF PART 3
+
+</script>
+</body>
+</html>
